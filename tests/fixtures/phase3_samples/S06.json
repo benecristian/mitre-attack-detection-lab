@@ -1,0 +1,83 @@
+{
+  "agent": {
+    "ip": "192.168.56.120",
+    "name": "detlab-win11",
+    "id": "002"
+  },
+  "manager": {
+    "name": "wazuh.manager"
+  },
+  "data": {
+    "win": {
+      "eventdata": {
+        "sourcePort": "41518",
+        "protocol": "6",
+        "sourceAddress": "192.168.56.110",
+        "destPort": "59201",
+        "processId": "0",
+        "destAddress": "192.168.56.120",
+        "layerRTID": "13",
+        "filterOrigin": "Stealth",
+        "filterRTID": "67851",
+        "layerName": "%%14597",
+        "direction": "%%14592"
+      },
+      "system": {
+        "eventID": "5152",
+        "keywords": "0x8010000000000000",
+        "providerGuid": "{54849625-5478-4994-a5ba-3e3b0328c30d}",
+        "level": "0",
+        "channel": "Security",
+        "opcode": "0",
+        "message": "\"The Windows Filtering Platform has blocked a packet.\r\n\r\nApplication Information:\r\n\tProcess ID:\t\t0\r\n\tApplication Name:\t-\r\n\r\nNetwork Information:\r\n\tDirection:\t\tInbound\r\n\tSource Address:\t\t192.168.56.110\r\n\tSource Port:\t\t41518\r\n\tDestination Address:\t192.168.56.120\r\n\tDestination Port:\t\t59201\r\n\tProtocol:\t\t6\r\n\r\nFilter Information:\r\n\tFilter Origin:\t\tStealth\r\n\tFilter Run-Time ID:\t67851\r\n\tLayer Name:\t\tTransport\r\n\tLayer Run-Time ID:\t13\"",
+        "version": "1",
+        "systemTime": "2026-12-08T11:42:18.3733051Z",
+        "eventRecordID": "2743",
+        "threadID": "108",
+        "computer": "DETLAB-WIN11",
+        "task": "12809",
+        "processID": "4",
+        "severityValue": "AUDIT_FAILURE",
+        "providerName": "Microsoft-Windows-Security-Auditing"
+      }
+    }
+  },
+  "rule": {
+    "firedtimes": 22,
+    "mail": false,
+    "level": 5,
+    "pci_dss": [
+      "10.6.1"
+    ],
+    "hipaa": [
+      "164.312.b"
+    ],
+    "tsc": [
+      "CC7.2",
+      "CC7.3"
+    ],
+    "description": "Windows audit failure event",
+    "groups": [
+      "windows",
+      "windows_security"
+    ],
+    "id": "60104",
+    "nist_800_53": [
+      "AU.6"
+    ],
+    "gdpr": [
+      "IV_35.7.d"
+    ]
+  },
+  "decoder": {
+    "name": "windows_eventchannel"
+  },
+  "full_log": "{\"win\":{\"system\":{\"providerName\":\"Microsoft-Windows-Security-Auditing\",\"providerGuid\":\"{54849625-5478-4994-a5ba-3e3b0328c30d}\",\"eventID\":\"5152\",\"version\":\"1\",\"level\":\"0\",\"task\":\"12809\",\"opcode\":\"0\",\"keywords\":\"0x8010000000000000\",\"systemTime\":\"2026-12-08T11:42:18.3733051Z\",\"eventRecordID\":\"2743\",\"processID\":\"4\",\"threadID\":\"108\",\"channel\":\"Security\",\"computer\":\"DETLAB-WIN11\",\"severityValue\":\"AUDIT_FAILURE\",\"message\":\"\\\"The Windows Filtering Platform has blocked a packet.\\r\\n\\r\\nApplication Information:\\r\\n\\tProcess ID:\\t\\t0\\r\\n\\tApplication Name:\\t-\\r\\n\\r\\nNetwork Information:\\r\\n\\tDirection:\\t\\tInbound\\r\\n\\tSource Address:\\t\\t192.168.56.110\\r\\n\\tSource Port:\\t\\t41518\\r\\n\\tDestination Address:\\t192.168.56.120\\r\\n\\tDestination Port:\\t\\t59201\\r\\n\\tProtocol:\\t\\t6\\r\\n\\r\\nFilter Information:\\r\\n\\tFilter Origin:\\t\\tStealth\\r\\n\\tFilter Run-Time ID:\\t67851\\r\\n\\tLayer Name:\\t\\tTransport\\r\\n\\tLayer Run-Time ID:\\t13\\\"\"},\"eventdata\":{\"processId\":\"0\",\"direction\":\"%%14592\",\"sourceAddress\":\"192.168.56.110\",\"sourcePort\":\"41518\",\"destAddress\":\"192.168.56.120\",\"destPort\":\"59201\",\"protocol\":\"6\",\"filterOrigin\":\"Stealth\",\"filterRTID\":\"67851\",\"layerName\":\"%%14597\",\"layerRTID\":\"13\"}}}",
+  "input": {
+    "type": "log"
+  },
+  "@timestamp": "2026-12-08T11:42:20.665Z",
+  "location": "EventChannel",
+  "id": "1796730140.6936301",
+  "timestamp": "2026-12-08T11:42:20.665+0000"
+}

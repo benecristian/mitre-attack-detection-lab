@@ -1,0 +1,82 @@
+{
+  "agent": {
+    "ip": "192.168.56.120",
+    "name": "detlab-win11",
+    "id": "002"
+  },
+  "manager": {
+    "name": "wazuh.manager"
+  },
+  "data": {
+    "win": {
+      "eventdata": {
+        "subjectLogonId": "0x1742ee",
+        "serviceType": "0x10",
+        "clientProcessId": "1360",
+        "subjectUserSid": "S-1-5-21-2888294611-541083196-66925966-1000",
+        "parentProcessId": "4216",
+        "subjectDomainName": "DETLAB-WIN11",
+        "serviceStartType": "4",
+        "clientProcessStartKey": "1125899906843095",
+        "serviceAccount": "LocalSystem",
+        "serviceName": "detlab_s10_probe",
+        "serviceFileName": "C:\\\\Users\\\\Public\\\\s10_noop_service.exe",
+        "subjectUserName": "detlab"
+      },
+      "system": {
+        "eventID": "4697",
+        "keywords": "0x8020000000000000",
+        "providerGuid": "{54849625-5478-4994-a5ba-3e3b0328c30d}",
+        "level": "0",
+        "channel": "Security",
+        "opcode": "0",
+        "message": "\"A service was installed in the system.\r\n\r\nSubject:\r\n\tSecurity ID:\t\tS-1-5-21-2888294611-541083196-66925966-1000\r\n\tAccount Name:\t\tdetlab\r\n\tAccount Domain:\t\tDETLAB-WIN11\r\n\tLogon ID:\t\t0x1742EE\r\n\r\nService Information:\r\n\tService Name: \t\tdetlab_s10_probe\r\n\tService File Name:\tC:\\Users\\Public\\s10_noop_service.exe\r\n\tService Type: \t\t0x10\r\n\tService Start Type:\t4\r\n\tService Account: \t\tLocalSystem\"",
+        "version": "1",
+        "systemTime": "2026-12-10T11:30:55.4700895Z",
+        "eventRecordID": "4733",
+        "threadID": "4520",
+        "computer": "DETLAB-WIN11",
+        "task": "12289",
+        "processID": "788",
+        "severityValue": "AUDIT_SUCCESS",
+        "providerName": "Microsoft-Windows-Security-Auditing"
+      }
+    }
+  },
+  "rule": {
+    "firedtimes": 1,
+    "mail": false,
+    "level": 10,
+    "description": "Windows service installed referencing binary in user-writable directory.",
+    "groups": [
+      "custom_detections",
+      "windows_security",
+      "persistence",
+      "privilege_escalation"
+    ],
+    "mitre": {
+      "technique": [
+        "Create or Modify System Process"
+      ],
+      "id": [
+        "T1543"
+      ],
+      "tactic": [
+        "Persistence",
+        "Privilege Escalation"
+      ]
+    },
+    "id": "100110"
+  },
+  "decoder": {
+    "name": "windows_eventchannel"
+  },
+  "full_log": "{\"win\":{\"system\":{\"providerName\":\"Microsoft-Windows-Security-Auditing\",\"providerGuid\":\"{54849625-5478-4994-a5ba-3e3b0328c30d}\",\"eventID\":\"4697\",\"version\":\"1\",\"level\":\"0\",\"task\":\"12289\",\"opcode\":\"0\",\"keywords\":\"0x8020000000000000\",\"systemTime\":\"2026-12-10T11:30:55.4700895Z\",\"eventRecordID\":\"4733\",\"processID\":\"788\",\"threadID\":\"4520\",\"channel\":\"Security\",\"computer\":\"DETLAB-WIN11\",\"severityValue\":\"AUDIT_SUCCESS\",\"message\":\"\\\"A service was installed in the system.\\r\\n\\r\\nSubject:\\r\\n\\tSecurity ID:\\t\\tS-1-5-21-2888294611-541083196-66925966-1000\\r\\n\\tAccount Name:\\t\\tdetlab\\r\\n\\tAccount Domain:\\t\\tDETLAB-WIN11\\r\\n\\tLogon ID:\\t\\t0x1742EE\\r\\n\\r\\nService Information:\\r\\n\\tService Name: \\t\\tdetlab_s10_probe\\r\\n\\tService File Name:\\tC:\\\\Users\\\\Public\\\\s10_noop_service.exe\\r\\n\\tService Type: \\t\\t0x10\\r\\n\\tService Start Type:\\t4\\r\\n\\tService Account: \\t\\tLocalSystem\\\"\"},\"eventdata\":{\"subjectUserSid\":\"S-1-5-21-2888294611-541083196-66925966-1000\",\"subjectUserName\":\"detlab\",\"subjectDomainName\":\"DETLAB-WIN11\",\"subjectLogonId\":\"0x1742ee\",\"serviceName\":\"detlab_s10_probe\",\"serviceFileName\":\"C:\\\\\\\\Users\\\\\\\\Public\\\\\\\\s10_noop_service.exe\",\"serviceType\":\"0x10\",\"serviceStartType\":\"4\",\"serviceAccount\":\"LocalSystem\",\"clientProcessStartKey\":\"1125899906843095\",\"clientProcessId\":\"1360\",\"parentProcessId\":\"4216\"}}}",
+  "input": {
+    "type": "log"
+  },
+  "@timestamp": "2026-12-10T11:31:00.562Z",
+  "location": "EventChannel",
+  "id": "1796902260.4860017",
+  "timestamp": "2026-12-10T11:31:00.562+0000"
+}

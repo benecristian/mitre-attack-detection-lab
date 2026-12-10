@@ -1,0 +1,81 @@
+{
+  "agent": {
+    "ip": "192.168.56.120",
+    "name": "detlab-win11",
+    "id": "002"
+  },
+  "manager": {
+    "name": "wazuh.manager"
+  },
+  "data": {
+    "win": {
+      "eventdata": {
+        "subjectLogonId": "0x30148a",
+        "targetUserName": "Administrators",
+        "memberSid": "S-1-5-21-2888294611-541083196-66925966-1009",
+        "subjectUserSid": "S-1-5-21-2888294611-541083196-66925966-1000",
+        "subjectDomainName": "DETLAB-WIN11",
+        "targetDomainName": "Builtin",
+        "targetSid": "S-1-5-32-544",
+        "subjectUserName": "detlab"
+      },
+      "system": {
+        "eventID": "4732",
+        "keywords": "0x8020000000000000",
+        "providerGuid": "{54849625-5478-4994-a5ba-3e3b0328c30d}",
+        "level": "0",
+        "channel": "Security",
+        "opcode": "0",
+        "message": "\"A member was added to a security-enabled local group.\r\n\r\nSubject:\r\n\tSecurity ID:\t\tS-1-5-21-2888294611-541083196-66925966-1000\r\n\tAccount Name:\t\tdetlab\r\n\tAccount Domain:\t\tDETLAB-WIN11\r\n\tLogon ID:\t\t0x30148A\r\n\r\nMember:\r\n\tSecurity ID:\t\tS-1-5-21-2888294611-541083196-66925966-1009\r\n\tAccount Name:\t\t-\r\n\r\nGroup:\r\n\tSecurity ID:\t\tS-1-5-32-544\r\n\tGroup Name:\t\tAdministrators\r\n\tGroup Domain:\t\tBuiltin\r\n\r\nAdditional Information:\r\n\tPrivileges:\t\t-\"",
+        "version": "0",
+        "systemTime": "2026-12-10T11:32:48.9574446Z",
+        "eventRecordID": "5102",
+        "threadID": "1028",
+        "computer": "DETLAB-WIN11",
+        "task": "13826",
+        "processID": "788",
+        "severityValue": "AUDIT_SUCCESS",
+        "providerName": "Microsoft-Windows-Security-Auditing"
+      }
+    }
+  },
+  "rule": {
+    "firedtimes": 1,
+    "mail": true,
+    "level": 12,
+    "description": "Local user account created and member added to local Administrators group within 5 minutes by same actor.",
+    "groups": [
+      "custom_detections",
+      "windows_security",
+      "account_changed",
+      "persistence",
+      "privilege_escalation"
+    ],
+    "mitre": {
+      "technique": [
+        "Create Account",
+        "Account Manipulation"
+      ],
+      "id": [
+        "T1136",
+        "T1098"
+      ],
+      "tactic": [
+        "Persistence"
+      ]
+    },
+    "id": "100103",
+    "frequency": 2
+  },
+  "decoder": {
+    "name": "windows_eventchannel"
+  },
+  "full_log": "{\"win\":{\"system\":{\"providerName\":\"Microsoft-Windows-Security-Auditing\",\"providerGuid\":\"{54849625-5478-4994-a5ba-3e3b0328c30d}\",\"eventID\":\"4732\",\"version\":\"0\",\"level\":\"0\",\"task\":\"13826\",\"opcode\":\"0\",\"keywords\":\"0x8020000000000000\",\"systemTime\":\"2026-12-10T11:32:48.9574446Z\",\"eventRecordID\":\"5102\",\"processID\":\"788\",\"threadID\":\"1028\",\"channel\":\"Security\",\"computer\":\"DETLAB-WIN11\",\"severityValue\":\"AUDIT_SUCCESS\",\"message\":\"\\\"A member was added to a security-enabled local group.\\r\\n\\r\\nSubject:\\r\\n\\tSecurity ID:\\t\\tS-1-5-21-2888294611-541083196-66925966-1000\\r\\n\\tAccount Name:\\t\\tdetlab\\r\\n\\tAccount Domain:\\t\\tDETLAB-WIN11\\r\\n\\tLogon ID:\\t\\t0x30148A\\r\\n\\r\\nMember:\\r\\n\\tSecurity ID:\\t\\tS-1-5-21-2888294611-541083196-66925966-1009\\r\\n\\tAccount Name:\\t\\t-\\r\\n\\r\\nGroup:\\r\\n\\tSecurity ID:\\t\\tS-1-5-32-544\\r\\n\\tGroup Name:\\t\\tAdministrators\\r\\n\\tGroup Domain:\\t\\tBuiltin\\r\\n\\r\\nAdditional Information:\\r\\n\\tPrivileges:\\t\\t-\\\"\"},\"eventdata\":{\"memberSid\":\"S-1-5-21-2888294611-541083196-66925966-1009\",\"targetUserName\":\"Administrators\",\"targetDomainName\":\"Builtin\",\"targetSid\":\"S-1-5-32-544\",\"subjectUserSid\":\"S-1-5-21-2888294611-541083196-66925966-1000\",\"subjectUserName\":\"detlab\",\"subjectDomainName\":\"DETLAB-WIN11\",\"subjectLogonId\":\"0x30148a\"}}}",
+  "input": {
+    "type": "log"
+  },
+  "@timestamp": "2026-12-10T11:32:56.860Z",
+  "location": "EventChannel",
+  "id": "1796902376.7283662",
+  "timestamp": "2026-12-10T11:32:56.860+0000"
+}

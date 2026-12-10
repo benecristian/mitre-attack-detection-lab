@@ -1,0 +1,55 @@
+title: Built-In Windows System Discovery Utility Execution
+name: win_discovery_utility_exec_base
+id: 7a1d5e10-9c41-4a8e-9b11-050505050001
+status: experimental
+description: Base rule matching execution of native Windows host and network discovery utilities.
+references:
+    - https://attack.mitre.org/techniques/T1082/
+author: Cristian
+date: 2026-12-08
+tags:
+    - attack.discovery
+    - attack.t1082
+logsource:
+    category: process_creation
+    product: windows
+detection:
+    selection:
+        Image|endswith:
+            - '\whoami.exe'
+            - '\hostname.exe'
+            - '\ipconfig.exe'
+            - '\systeminfo.exe'
+            - '\net.exe'
+            - '\net1.exe'
+            - '\nltest.exe'
+            - '\quser.exe'
+    condition: selection
+falsepositives:
+    - Routine administrative troubleshooting
+level: informational
+---
+title: Rapid Burst Of Distinct Discovery Commands From Single Parent Process
+id: 7a1d5e10-9c41-4a8e-9b11-050505050105
+status: experimental
+description: Detects a single parent process spawning four or more distinct built-in Windows discovery binaries within one minute, characteristic of post-access reconnaissance scripts or hands-on-keyboard triage.
+references:
+    - https://attack.mitre.org/techniques/T1082/
+author: Cristian
+date: 2026-12-08
+tags:
+    - attack.discovery
+    - attack.t1082
+correlation:
+    type: value_count
+    rules:
+        - win_discovery_utility_exec_base
+    group-by:
+        - ParentProcessGuid
+    timespan: 1m
+    condition:
+        field: Image
+        gte: 4
+falsepositives:
+    - IT diagnostic support collection scripts gathering host inventory
+level: high

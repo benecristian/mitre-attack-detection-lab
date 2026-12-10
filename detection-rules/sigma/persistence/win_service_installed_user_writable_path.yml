@@ -1,0 +1,30 @@
+title: Windows Service Installed With Binary In User-Writable Directory
+id: 7a1d5e10-9c41-4a8e-9b11-101010100110
+status: experimental
+description: Detects installation of a new Windows service (Security Event 4697) whose ServiceFileName points to a user-writable folder rather than trusted system or Program Files paths.
+references:
+    - https://attack.mitre.org/techniques/T1543/
+    - https://learn.microsoft.com/en-us/previous-versions/windows/it-pro/windows-10/security/threat-protection/auditing/event-4697
+author: Cristian
+date: 2026-12-08
+tags:
+    - attack.persistence
+    - attack.privilege-escalation
+    - attack.t1543
+logsource:
+    product: windows
+    service: security
+detection:
+    selection_eid:
+        EventID: 4697
+    selection_writable_path:
+        ServiceFileName|contains:
+            - 'C:\Users\'
+            - '\AppData\Local\'
+            - '\AppData\Roaming\'
+            - 'C:\Windows\Temp\'
+            - 'C:\ProgramData\'
+    condition: selection_eid and selection_writable_path
+falsepositives:
+    - Third-party endpoint utilities installing service binaries under C:\ProgramData\
+level: high

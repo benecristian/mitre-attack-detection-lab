@@ -1,0 +1,27 @@
+title: Suspicious High-Length Leftmost DNS Subdomain Label Query
+id: 7a1d5e10-9c41-4a8e-9b11-070707070107
+status: experimental
+description: Detects DNS queries where the leftmost subdomain label contains 32 or more contiguous alphanumeric characters, a behavioural indicator of encoded DNS C2 beacons or exfiltration chunks.
+references:
+    - https://attack.mitre.org/techniques/T1071/
+    - https://learn.microsoft.com/en-us/sysinternals/downloads/sysmon
+author: Cristian
+date: 2026-12-08
+tags:
+    - attack.command-and-control
+    - attack.t1071
+logsource:
+    category: dns_query
+    product: windows
+detection:
+    selection:
+        QueryName|re: '^[A-Za-z0-9_-]{32,}\.'
+    filter_common_benign:
+        QueryName|contains:
+            - '._domainkey.'
+            - '.ip6.arpa'
+            - '.in-addr.arpa'
+    condition: selection and not filter_common_benign
+falsepositives:
+    - Cloud CDN edge hostnames or anti-virus cloud lookup hashes encoded in DNS labels
+level: medium

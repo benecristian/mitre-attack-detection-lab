@@ -1,0 +1,41 @@
+flowchart LR
+    subgraph HOST["Laptop Host: Windows 10/11 (192.168.56.1)"]
+        PY["detlab Python CLI + pytest + sigma-cli"]
+        BR["Analyst Browser (Wazuh Dashboard)"]
+    end
+
+    subgraph LAB["VirtualBox Host-Only Network: 192.168.56.0/24"]
+        subgraph VM1["VM1: detlab-wazuh — Ubuntu 24.04 (192.168.56.110, 4352 MB RAM)"]
+            subgraph DOC["Docker Engine"]
+                MGR["wazuh.manager 4.14.11<br/>1514/tcp, 1515/tcp, 55000/tcp<br/>Custom Rules 100101-100119"]
+                IDX["wazuh.indexer 4.14.11<br/>OpenSearch :9200 (1 GB heap)<br/>wazuh-archives-* + wazuh-alerts-*"]
+                DSH["wazuh.dashboard 4.14.11<br/>HTTPS :443"]
+            end
+            LAGT["wazuh-agent 4.14.11<br/>(detlab-linux-endpoint)"]
+            LSRC["sshd (journald) + auditd"]
+        end
+
+        subgraph VM2["VM2: detlab-win11 — Windows 11 Eval (192.168.56.120, 3328 MB RAM)"]
+            SIM["Safe Probes + Benign Twins + Cleanup"]
+            SYS["Sysmon v15 (Schema 4.90)"]
+            AUD["Advanced Audit Policy + PowerShell 4104"]
+            WFP["Windows Defender Firewall (WFP Drops)"]
+            WAGT["wazuh-agent 4.14.11<br/>(detlab-win11)"]
+        end
+    end
+
+    NAT["VirtualBox NAT (Setup Only; Disconnected on Windows)"]
+
+    SIM --> SYS --> WAGT
+    SIM --> AUD --> WAGT
+    WFP --> AUD
+    LSRC --> LAGT
+    WAGT -- "1514/tcp AES" --> MGR
+    LAGT -- "1514/tcp AES" --> MGR
+    MGR -- "Filebeat TLS" --> IDX
+    DSH --> IDX
+    BR -- "443/tcp HTTPS" --> DSH
+    PY -- "55000/tcp JWT API" --> MGR
+    PY -- "9200/tcp readall + CA" --> IDX
+    VM1 -.-> NAT
+    VM2 -. "cable off" .-> NAT

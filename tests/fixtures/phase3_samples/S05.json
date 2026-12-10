@@ -1,0 +1,93 @@
+{
+  "agent": {
+    "ip": "192.168.56.120",
+    "name": "detlab-win11",
+    "id": "002"
+  },
+  "manager": {
+    "name": "wazuh.manager"
+  },
+  "data": {
+    "win": {
+      "eventdata": {
+        "originalFileName": "net.exe",
+        "image": "C:\\\\Windows\\\\System32\\\\net.exe",
+        "product": "Microsoft\u00ae Windows\u00ae Operating System",
+        "parentProcessGuid": "{6fcfc54b-eced-6b17-0c02-000000000300}",
+        "description": "Net Command",
+        "logonGuid": "{6fcfc54b-eceb-6b17-3882-190000000000}",
+        "parentCommandLine": "\\\"C:\\\\WINDOWS\\\\system32\\\\cmd.exe\\\" /c \\\"whoami.exe &gt;NUL &amp; hostname.exe &gt;NUL &amp; ipconfig.exe &gt;NUL &amp; net.exe config workstation &gt;NUL\\\"",
+        "processGuid": "{6fcfc54b-ecee-6b17-1002-000000000300}",
+        "logonId": "0x198238",
+        "parentProcessId": "3812",
+        "processId": "5752",
+        "currentDirectory": "C:\\\\Users\\\\detlab\\\\",
+        "utcTime": "2026-12-08 11:41:34.113",
+        "hashes": "SHA256=3BFE5126FA138291696C4551077D007650425B0BF399FD94363E9E9C7BE73ED5,IMPHASH=EF46B86C2346DA0A991DE4B78AAF4E75",
+        "parentImage": "C:\\\\Windows\\\\System32\\\\cmd.exe",
+        "company": "Microsoft Corporation",
+        "commandLine": "net.exe  config workstation",
+        "integrityLevel": "High",
+        "fileVersion": "10.0.26100.1 (WinBuild.160101.0800)",
+        "user": "DETLAB-WIN11\\\\detlab",
+        "terminalSessionId": "0",
+        "parentUser": "DETLAB-WIN11\\\\detlab"
+      },
+      "system": {
+        "eventID": "1",
+        "keywords": "0x8000000000000000",
+        "providerGuid": "{5770385f-c22a-43e0-bf4c-06f5698ffbd9}",
+        "level": "4",
+        "channel": "Microsoft-Windows-Sysmon/Operational",
+        "opcode": "0",
+        "message": "\"Process Create:\r\nRuleName: -\r\nUtcTime: 2026-12-08 11:41:34.113\r\nProcessGuid: {6fcfc54b-ecee-6b17-1002-000000000300}\r\nProcessId: 5752\r\nImage: C:\\Windows\\System32\\net.exe\r\nFileVersion: 10.0.26100.1 (WinBuild.160101.0800)\r\nDescription: Net Command\r\nProduct: Microsoft\u00ae Windows\u00ae Operating System\r\nCompany: Microsoft Corporation\r\nOriginalFileName: net.exe\r\nCommandLine: net.exe  config workstation \r\nCurrentDirectory: C:\\Users\\detlab\\\r\nUser: DETLAB-WIN11\\detlab\r\nLogonGuid: {6fcfc54b-eceb-6b17-3882-190000000000}\r\nLogonId: 0x198238\r\nTerminalSessionId: 0\r\nIntegrityLevel: High\r\nHashes: SHA256=3BFE5126FA138291696C4551077D007650425B0BF399FD94363E9E9C7BE73ED5,IMPHASH=EF46B86C2346DA0A991DE4B78AAF4E75\r\nParentProcessGuid: {6fcfc54b-eced-6b17-0c02-000000000300}\r\nParentProcessId: 3812\r\nParentImage: C:\\Windows\\System32\\cmd.exe\r\nParentCommandLine: \"C:\\WINDOWS\\system32\\cmd.exe\" /c \"whoami.exe >NUL & hostname.exe >NUL & ipconfig.exe >NUL & net.exe config workstation >NUL\"\r\nParentUser: DETLAB-WIN11\\detlab\"",
+        "version": "5",
+        "systemTime": "2026-12-08T11:41:34.1189727Z",
+        "eventRecordID": "3205",
+        "threadID": "2536",
+        "computer": "DETLAB-WIN11",
+        "task": "1",
+        "processID": "3036",
+        "severityValue": "INFORMATION",
+        "providerName": "Microsoft-Windows-Sysmon"
+      }
+    }
+  },
+  "rule": {
+    "firedtimes": 4,
+    "mail": false,
+    "level": 7,
+    "description": "System information discovery activity detected",
+    "groups": [
+      "sysmon",
+      "sysmon_eid1_detections",
+      "windows"
+    ],
+    "mitre": {
+      "technique": [
+        "System Information Discovery",
+        "Windows Management Instrumentation"
+      ],
+      "id": [
+        "T1082",
+        "T1047"
+      ],
+      "tactic": [
+        "Discovery",
+        "Execution"
+      ]
+    },
+    "id": "92080"
+  },
+  "decoder": {
+    "name": "windows_eventchannel"
+  },
+  "full_log": "{\"win\":{\"system\":{\"providerName\":\"Microsoft-Windows-Sysmon\",\"providerGuid\":\"{5770385f-c22a-43e0-bf4c-06f5698ffbd9}\",\"eventID\":\"1\",\"version\":\"5\",\"level\":\"4\",\"task\":\"1\",\"opcode\":\"0\",\"keywords\":\"0x8000000000000000\",\"systemTime\":\"2026-12-08T11:41:34.1189727Z\",\"eventRecordID\":\"3205\",\"processID\":\"3036\",\"threadID\":\"2536\",\"channel\":\"Microsoft-Windows-Sysmon/Operational\",\"computer\":\"DETLAB-WIN11\",\"severityValue\":\"INFORMATION\",\"message\":\"\\\"Process Create:\\r\\nRuleName: -\\r\\nUtcTime: 2026-12-08 11:41:34.113\\r\\nProcessGuid: {6fcfc54b-ecee-6b17-1002-000000000300}\\r\\nProcessId: 5752\\r\\nImage: C:\\\\Windows\\\\System32\\\\net.exe\\r\\nFileVersion: 10.0.26100.1 (WinBuild.160101.0800)\\r\\nDescription: Net Command\\r\\nProduct: Microsoft\u00ae Windows\u00ae Operating System\\r\\nCompany: Microsoft Corporation\\r\\nOriginalFileName: net.exe\\r\\nCommandLine: net.exe  config workstation \\r\\nCurrentDirectory: C:\\\\Users\\\\detlab\\\\\\r\\nUser: DETLAB-WIN11\\\\detlab\\r\\nLogonGuid: {6fcfc54b-eceb-6b17-3882-190000000000}\\r\\nLogonId: 0x198238\\r\\nTerminalSessionId: 0\\r\\nIntegrityLevel: High\\r\\nHashes: SHA256=3BFE5126FA138291696C4551077D007650425B0BF399FD94363E9E9C7BE73ED5,IMPHASH=EF46B86C2346DA0A991DE4B78AAF4E75\\r\\nParentProcessGuid: {6fcfc54b-eced-6b17-0c02-000000000300}\\r\\nParentProcessId: 3812\\r\\nParentImage: C:\\\\Windows\\\\System32\\\\cmd.exe\\r\\nParentCommandLine: \\\"C:\\\\WINDOWS\\\\system32\\\\cmd.exe\\\" /c \\\"whoami.exe >NUL & hostname.exe >NUL & ipconfig.exe >NUL & net.exe config workstation >NUL\\\"\\r\\nParentUser: DETLAB-WIN11\\\\detlab\\\"\"},\"eventdata\":{\"utcTime\":\"2026-12-08 11:41:34.113\",\"processGuid\":\"{6fcfc54b-ecee-6b17-1002-000000000300}\",\"processId\":\"5752\",\"image\":\"C:\\\\\\\\Windows\\\\\\\\System32\\\\\\\\net.exe\",\"fileVersion\":\"10.0.26100.1 (WinBuild.160101.0800)\",\"description\":\"Net Command\",\"product\":\"Microsoft\u00ae Windows\u00ae Operating System\",\"company\":\"Microsoft Corporation\",\"originalFileName\":\"net.exe\",\"commandLine\":\"net.exe  config workstation\",\"currentDirectory\":\"C:\\\\\\\\Users\\\\\\\\detlab\\\\\\\\\",\"user\":\"DETLAB-WIN11\\\\\\\\detlab\",\"logonGuid\":\"{6fcfc54b-eceb-6b17-3882-190000000000}\",\"logonId\":\"0x198238\",\"terminalSessionId\":\"0\",\"integrityLevel\":\"High\",\"hashes\":\"SHA256=3BFE5126FA138291696C4551077D007650425B0BF399FD94363E9E9C7BE73ED5,IMPHASH=EF46B86C2346DA0A991DE4B78AAF4E75\",\"parentProcessGuid\":\"{6fcfc54b-eced-6b17-0c02-000000000300}\",\"parentProcessId\":\"3812\",\"parentImage\":\"C:\\\\\\\\Windows\\\\\\\\System32\\\\\\\\cmd.exe\",\"parentCommandLine\":\"\\\\\\\"C:\\\\\\\\WINDOWS\\\\\\\\system32\\\\\\\\cmd.exe\\\\\\\" /c \\\\\\\"whoami.exe &gt;NUL &amp; hostname.exe &gt;NUL &amp; ipconfig.exe &gt;NUL &amp; net.exe config workstation &gt;NUL\\\\\\\"\",\"parentUser\":\"DETLAB-WIN11\\\\\\\\detlab\"}}}",
+  "input": {
+    "type": "log"
+  },
+  "@timestamp": "2026-12-08T11:42:03.688Z",
+  "location": "EventChannel",
+  "id": "1796730123.6699318",
+  "timestamp": "2026-12-08T11:42:03.688+0000"
+}

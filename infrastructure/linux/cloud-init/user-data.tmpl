@@ -1,0 +1,73 @@
+#cloud-config
+# -----------------------------------------------------------------------------
+# cloud-init user-data for the Wazuh SIEM VM (Ubuntu Server 24.04 LTS cloud image)
+#
+# Rendered by New-WazuhVM.ps1: placeholder tokens (double-underscore, upper-case
+# names such as the hostname token below) are replaced before the seed ISO is built.
+# Docs: https://cloudinit.readthedocs.io/en/latest/reference/examples.html
+#
+# Security decisions:
+#   * Key-only SSH login; password authentication disabled; root login disabled.
+#   * The 'detlab' user has passwordless sudo. Acceptable ONLY because this is a
+#     disposable lab VM reachable solely from the host-only network.
+#   * System clock in UTC so that every log source in the lab shares one timezone
+#     (timeline reconstruction depends on it).
+# -----------------------------------------------------------------------------
+hostname: __HOSTNAME__
+fqdn: __HOSTNAME__.lab.test
+manage_etc_hosts: true
+timezone: Etc/UTC
+
+users:
+  - name: __SSH_USER__
+    gecos: Detection Lab administrator
+    groups: [sudo, adm]
+    shell: /bin/bash
+    sudo: "ALL=(ALL) NOPASSWD:ALL"
+    lock_passwd: true
+    ssh_authorized_keys:
+      - __SSH_PUBLIC_KEY__
+
+ssh_pwauth: false
+disable_root: true
+
+package_update: true
+package_upgrade: true
+packages:
+  - docker.io            # Docker Engine from the Ubuntu archive (no third-party repo needed)
+  - docker-compose-v2    # 'docker compose' plugin
+  - git
+  - jq
+  - curl
+  - auditd               # Linux audit telemetry (used by FIM 'whodata' and later scenarios)
+  - chrony               # NTP client: accurate timestamps matter for correlation rules
+
+write_files:
+  # Required by the Wazuh indexer (OpenSearch): it memory-maps many index files.
+  - path: /etc/sysctl.d/99-wazuh-indexer.conf
+    permissions: "0644"
+    content: |
+      vm.max_map_count=262144
+  # Bound Docker's own container logs and include the official public Docker Hub
+  # pull-through cache (mirror.gcr.io) as a fallback when registry-1.docker.io
+  # is throttled or blocked on university/campus networks.
+  - path: /etc/docker/daemon.json
+    permissions: "0644"
+    content: |
+      {
+        "registry-mirrors": ["https://mirror.gcr.io"],
+        "log-driver": "json-file",
+        "log-opts": { "max-size": "20m", "max-file": "3" }
+      }
+
+runcmd:
+  - [bash, -c, "if [ ! -f /swapfile ]; then fallocate -l 2G /swapfile && chmod 600 /swapfile && mkswap /swapfile && swapon /swapfile && echo '/swapfile none swap sw 0 0' >> /etc/fstab; fi"]
+  - [sysctl, --system]
+  - [usermod, -aG, docker, __SSH_USER__]
+  - [systemctl, enable, --now, docker]
+  - [systemctl, restart, docker]
+  - [systemctl, enable, --now, auditd]
+  - [mkdir, -p, /opt/detlab]
+  - [chown, "__SSH_USER__:__SSH_USER__", /opt/detlab]
+
+final_message: "detlab cloud-init finished after $UPTIME seconds"

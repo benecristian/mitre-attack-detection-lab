@@ -1,0 +1,214 @@
+# Authoritative mapping between portable Sigma detection rules and deployed
+# Wazuh 4.14.11 XML rules (detection-rules/wazuh/100100-custom-detections.xml).
+#
+# Consumed both for human auditability and by the Phase 5 Python validation
+# framework to verify end-to-end Sigma <-> Wazuh <-> MITRE ATT&CK alignment.
+
+schema_version: "1.0"
+wazuh_ruleset_file: "detection-rules/wazuh/100100-custom-detections.xml"
+wazuh_version: "4.14.11"
+
+field_mappings:
+  # Sigma taxonomy field -> Wazuh decoded field path
+  windows_sysmon_process_creation:
+    Image: "win.eventdata.image"
+    OriginalFileName: "win.eventdata.originalFileName"
+    CommandLine: "win.eventdata.commandLine"
+    ParentProcessGuid: "win.eventdata.parentProcessGuid"
+    ParentImage: "win.eventdata.parentImage"
+  windows_sysmon_dns_query:
+    QueryName: "win.eventdata.queryName"
+  windows_security:
+    EventID: "win.system.eventID"
+    SubjectUserName: "win.eventdata.subjectUserName"
+    TargetUserName: "win.eventdata.targetUserName"
+    TargetSid: "win.eventdata.targetSid"
+    TaskContent: "win.eventdata.taskContent"
+    Direction: "win.eventdata.direction"
+    SourceAddress: "win.eventdata.sourceAddress"
+    DestPort: "win.eventdata.destPort"
+    LogonType: "win.eventdata.logonType"
+    IpAddress: "win.eventdata.ipAddress"
+    ServiceFileName: "win.eventdata.serviceFileName"
+  linux_sshd:
+    SourceIp: "srcip"
+    program: "decoder.name"
+    message: "full_log"
+  linux_auditd:
+    type: "audit.type"
+    success: "audit.success"
+    name: "audit.file.name"
+
+translation_notes:
+  eventchannel_backslash_escaping: >
+    Wazuh's windows_eventchannel decoder double-escapes backslashes inside
+    decoded string fields (e.g., C:\\Windows\\System32\\net.exe). PCRE2 rules
+    use \\+ to match both raw single-backslash and EventChannel-escaped paths.
+  correlation_feeder_levels: >
+    Wazuh does not retain level="0" events in its stateful <if_matched_sid>
+    correlation cache. Feeder rules (100111, 100115, 100116, 100119) therefore
+    use level="2", which is retained for correlation while remaining below
+    <log_alert_level>3</log_alert_level> so single benign events never alert.
+  sysmon_eid1_shadowing: >
+    Built-in Wazuh rules 92xxx inherit from 61603 (sysmon_event1) and assign
+    group sysmon_eid1_detections. Custom Sysmon EID 1 rules use
+    <if_group>sysmon_event1|sysmon_eid1_detections</if_group> so built-in
+    siblings cannot shadow custom detections.
+
+rules:
+  - scenario_id: "S01"
+    paradigm: "threshold"
+    sigma_file: "detection-rules/sigma/credential_access/lnx_sshd_repeated_auth_failures.yml"
+    sigma_id: "7a1d5e10-9c41-4a8e-9b11-010101010101"
+    sigma_base_ids:
+      - "7a1d5e10-9c41-4a8e-9b11-010101010001"
+    wazuh_rule_id: "100101"
+    wazuh_helper_ids:
+      - "100111"
+    wazuh_parent_ids:
+      - "5710"
+      - "5716"
+    expected_mitre_ids:
+      - "T1110"
+    fidelity: "exact"
+    notes: "Wazuh frequency='5' timeframe='120' with <same_source_ip /> matches Sigma event_count gte 5 in 2m grouped by SourceIp."
+
+  - scenario_id: "S02"
+    paradigm: "behaviour"
+    sigma_file: "detection-rules/sigma/execution/win_powershell_hidden_encoded_command.yml"
+    sigma_id: "7a1d5e10-9c41-4a8e-9b11-020202020102"
+    sigma_base_ids: []
+    wazuh_rule_id: "100102"
+    wazuh_helper_ids:
+      - "100112"
+      - "100113"
+    wazuh_parent_ids:
+      - "61603"
+      - "92057"
+    expected_mitre_ids:
+      - "T1059"
+    fidelity: "exact"
+    notes: "Helpers 100112 (Image) and 100113 (OriginalFileName) implement Sigma's OR branch while consolidating alerts under rule 100102."
+
+  - scenario_id: "S03"
+    paradigm: "correlation"
+    sigma_file: "detection-rules/sigma/persistence/win_local_account_created_and_elevated.yml"
+    sigma_id: "7a1d5e10-9c41-4a8e-9b11-030303030103"
+    sigma_base_ids:
+      - "7a1d5e10-9c41-4a8e-9b11-030303030001"
+      - "7a1d5e10-9c41-4a8e-9b11-030303030002"
+    wazuh_rule_id: "100103"
+    wazuh_helper_ids: []
+    wazuh_parent_ids:
+      - "60109"
+      - "60154"
+    expected_mitre_ids:
+      - "T1136"
+      - "T1098"
+    fidelity: "exact"
+    notes: "Matches built-in 60154 (EID 4732 on SID S-1-5-32-544) when preceded within 300s by 60109 (EID 4720) from the same SubjectUserName."
+
+  - scenario_id: "S04"
+    paradigm: "behaviour"
+    sigma_file: "detection-rules/sigma/persistence/win_scheduled_task_user_writable_path.yml"
+    sigma_id: "7a1d5e10-9c41-4a8e-9b11-040404040104"
+    sigma_base_ids: []
+    wazuh_rule_id: "100104"
+    wazuh_helper_ids: []
+    wazuh_parent_ids:
+      - "60228"
+    expected_mitre_ids:
+      - "T1053"
+    fidelity: "exact"
+    notes: "Matches EID 4698 (parent 60228) when win.eventdata.taskContent references user-writable directories."
+
+  - scenario_id: "S05"
+    paradigm: "correlation"
+    sigma_file: "detection-rules/sigma/discovery/win_rapid_discovery_process_chain.yml"
+    sigma_id: "7a1d5e10-9c41-4a8e-9b11-050505050105"
+    sigma_base_ids:
+      - "7a1d5e10-9c41-4a8e-9b11-050505050001"
+    wazuh_rule_id: "100105"
+    wazuh_helper_ids:
+      - "100115"
+    wazuh_parent_ids:
+      - "61603"
+      - "92080"
+    expected_mitre_ids:
+      - "T1082"
+    fidelity: "exact"
+    notes: "Uses <same_field>win.eventdata.parentProcessGuid</same_field> and <different_field>win.eventdata.image</different_field> with frequency='4' timeframe='60'."
+
+  - scenario_id: "S06"
+    paradigm: "correlation"
+    sigma_file: "detection-rules/sigma/discovery/win_wfp_multiport_inbound_drop_scan.yml"
+    sigma_id: "7a1d5e10-9c41-4a8e-9b11-060606060106"
+    sigma_base_ids:
+      - "7a1d5e10-9c41-4a8e-9b11-060606060001"
+    wazuh_rule_id: "100106"
+    wazuh_helper_ids:
+      - "100116"
+    wazuh_parent_ids:
+      - "60104"
+    expected_mitre_ids:
+      - "T1046"
+    fidelity: "exact"
+    notes: "Uses <same_field>win.eventdata.sourceAddress</same_field> and <different_field>win.eventdata.destPort</different_field> with frequency='6' timeframe='60'."
+
+  - scenario_id: "S07"
+    paradigm: "behaviour"
+    sigma_file: "detection-rules/sigma/command_and_control/win_dns_high_length_subdomain_query.yml"
+    sigma_id: "7a1d5e10-9c41-4a8e-9b11-070707070107"
+    sigma_base_ids: []
+    wazuh_rule_id: "100107"
+    wazuh_helper_ids: []
+    wazuh_parent_ids:
+      - "61650"
+    expected_mitre_ids:
+      - "T1071"
+    fidelity: "exact"
+    notes: "Matches Sysmon EID 22 (parent 61650) leftmost label >=32 chars while excluding _domainkey and reverse-lookup arpa domains via negate='yes'."
+
+  - scenario_id: "S08"
+    paradigm: "signature"
+    sigma_file: "detection-rules/sigma/privilege_escalation/lnx_auditd_sudoers_modification.yml"
+    sigma_id: "7a1d5e10-9c41-4a8e-9b11-080808080108"
+    sigma_base_ids: []
+    wazuh_rule_id: "100108"
+    wazuh_helper_ids: []
+    wazuh_parent_ids:
+      - "80700"
+    expected_mitre_ids:
+      - "T1548"
+    fidelity: "exact"
+    notes: "Matches auditd SYSCALL with success=yes and audit.file.name under /etc/sudoers or /etc/sudoers.d/ without referencing lab audit keys."
+
+  - scenario_id: "S09"
+    paradigm: "correlation"
+    sigma_file: "detection-rules/sigma/credential_access/win_multiple_account_failed_logon_spray.yml"
+    sigma_id: "7a1d5e10-9c41-4a8e-9b11-090909090109"
+    sigma_base_ids:
+      - "7a1d5e10-9c41-4a8e-9b11-090909090001"
+    wazuh_rule_id: "100109"
+    wazuh_helper_ids:
+      - "100119"
+    wazuh_parent_ids:
+      - "60122"
+    expected_mitre_ids:
+      - "T1110"
+    fidelity: "exact"
+    notes: "Uses <same_field>win.eventdata.ipAddress</same_field> and <different_field>win.eventdata.targetUserName</different_field> with frequency='4' timeframe='120'."
+
+  - scenario_id: "S10"
+    paradigm: "behaviour"
+    sigma_file: "detection-rules/sigma/persistence/win_service_installed_user_writable_path.yml"
+    sigma_id: "7a1d5e10-9c41-4a8e-9b11-101010100110"
+    sigma_base_ids: []
+    wazuh_rule_id: "100110"
+    wazuh_helper_ids: []
+    wazuh_parent_ids:
+      - "60103"
+    expected_mitre_ids:
+      - "T1543"
+    fidelity: "exact"
+    notes: "Matches Security EID 4697 (parent 60103) when win.eventdata.serviceFileName points to a user-writable directory."

@@ -1,0 +1,24 @@
+id: S10
+slug: S10-service-registration-audit
+name: Windows Service Installed with User-Writable ImagePath
+platform: windows
+target_agent: detlab-win11
+mitre:
+  tactics:
+    - Persistence
+    - Privilege Escalation
+  techniques:
+    - T1543
+detection_paradigm: behaviour
+telemetry:
+  source: windows_service
+  expected_channel: "Security"
+  expected_event_id: "4697"
+  archive_match: "s10_noop_service.exe"
+entrypoints:
+  simulate: simulate.ps1
+  benign: benign.ps1
+  cleanup: cleanup.ps1
+safety:
+  harmless_probe: true
+  network_restricted: "192.168.56.0/24"

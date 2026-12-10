@@ -1,0 +1,102 @@
+<!--
+  Custom Sysmon configuration for the MITRE ATT&CK Detection Engineering Lab
+  Schema version: 4.90 (compatible with Sysmon v15.x)
+
+  Design rationale (documented in docs/telemetry.md):
+    * Uses SHA256 + IMPHASH so file/process events support forensic triage without
+      excessive CPU hashing overhead.
+    * ProcessCreate (EID 1) uses an explicit exclusion list rather than a narrow
+      inclusion list so unexpected LOLBins and held-out variants are never dropped.
+    * NetworkConnect (EID 3), FileCreate (EID 11), RegistryEvent (12/13/14), and
+      FileDeleteDetected (EID 26) use targeted inclusions scoped to attack-surface
+      paths and scripting/admin binaries to keep volume manageable on a 6 GB SIEM.
+    * DnsQuery (EID 22) records queries while filtering benign localhost noise.
+-->
+<Sysmon schemaversion="4.90">
+  <HashAlgorithms>sha256,imphash</HashAlgorithms>
+  <CheckRevocation>false</CheckRevocation>
+
+  <EventFiltering>
+    <!-- EID 1: Process Creation — capture broadly, exclude only high-churn benign OS noise -->
+    <RuleGroup name="detlab-process-create" groupRelation="or">
+      <ProcessCreate onmatch="exclude">
+        <Image condition="is">C:\Windows\System32\SearchProtocolHost.exe</Image>
+        <Image condition="is">C:\Windows\System32\SearchFilterHost.exe</Image>
+        <Image condition="is">C:\Windows\System32\audiodg.exe</Image>
+        <Image condition="is">C:\Windows\System32\conhost.exe</Image>
+        <Image condition="is">C:\Windows\System32\WmiPrvSE.exe</Image>
+        <Image condition="is">C:\Windows\System32\wbem\WmiApSrv.exe</Image>
+        <Image condition="is">C:\Windows\System32\musNotification.exe</Image>
+        <Image condition="is">C:\Windows\System32\MusNotificationUx.exe</Image>
+        <Image condition="is">C:\Windows\System32\backgroundTaskHost.exe</Image>
+        <Image condition="begin with">C:\ProgramData\Microsoft\Windows Defender\Platform\</Image>
+      </ProcessCreate>
+    </RuleGroup>
+
+    <!-- EID 3: Network Connection — capture scripting engines, LOLBins, and user-writable executables -->
+    <RuleGroup name="detlab-network-connect" groupRelation="or">
+      <NetworkConnect onmatch="include">
+        <Image condition="end with">\powershell.exe</Image>
+        <Image condition="end with">\pwsh.exe</Image>
+        <Image condition="end with">\cmd.exe</Image>
+        <Image condition="end with">\curl.exe</Image>
+        <Image condition="end with">\certutil.exe</Image>
+        <Image condition="end with">\bitsadmin.exe</Image>
+        <Image condition="end with">\mshta.exe</Image>
+        <Image condition="end with">\rundll32.exe</Image>
+        <Image condition="end with">\regsvr32.exe</Image>
+        <Image condition="end with">\wscript.exe</Image>
+        <Image condition="end with">\cscript.exe</Image>
+        <Image condition="begin with">C:\Users\</Image>
+        <Image condition="begin with">C:\ProgramData\</Image>
+        <Image condition="begin with">C:\Windows\Temp\</Image>
+        <Image condition="begin with">C:\detlab\</Image>
+      </NetworkConnect>
+    </RuleGroup>
+
+    <!-- EID 11: File Creation — tasks, startup, temp drops, scripts, and S12 test directory -->
+    <RuleGroup name="detlab-file-create" groupRelation="or">
+      <FileCreate onmatch="include">
+        <TargetFilename condition="begin with">C:\Windows\System32\Tasks\</TargetFilename>
+        <TargetFilename condition="begin with">C:\Windows\Tasks\</TargetFilename>
+        <TargetFilename condition="begin with">C:\detlab\</TargetFilename>
+        <TargetFilename condition="contains">\Start Menu\Programs\Startup\</TargetFilename>
+        <TargetFilename condition="contains">\AppData\Local\Temp\detlab</TargetFilename>
+        <TargetFilename condition="end with">.ps1</TargetFilename>
+        <TargetFilename condition="end with">.bat</TargetFilename>
+        <TargetFilename condition="end with">.cmd</TargetFilename>
+        <TargetFilename condition="end with">.vbs</TargetFilename>
+        <TargetFilename condition="end with">.exe</TargetFilename>
+        <TargetFilename condition="end with">.dll</TargetFilename>
+      </FileCreate>
+    </RuleGroup>
+
+    <!-- EID 12/13/14: Registry Events — Services (S10), Run keys, PowerShell policy -->
+    <RuleGroup name="detlab-registry" groupRelation="or">
+      <RegistryEvent onmatch="include">
+        <TargetObject condition="contains">\CurrentControlSet\Services\</TargetObject>
+        <TargetObject condition="contains">\CurrentVersion\Run</TargetObject>
+        <TargetObject condition="contains">\Image File Execution Options\</TargetObject>
+        <TargetObject condition="contains">\Policies\Microsoft\Windows\PowerShell\</TargetObject>
+      </RegistryEvent>
+    </RuleGroup>
+
+    <!-- EID 22: DNS Query — capture all queries except loopback and OS local link names (S07) -->
+    <RuleGroup name="detlab-dns-query" groupRelation="or">
+      <DnsQuery onmatch="exclude">
+        <QueryName condition="is">localhost</QueryName>
+        <QueryName condition="end with">.local</QueryName>
+        <QueryName condition="end with">.arpa</QueryName>
+        <QueryName condition="is">wpad</QueryName>
+      </DnsQuery>
+    </RuleGroup>
+
+    <!-- EID 26: FileDeleteDetected (no file archiving) — scoped to S12 dummy directory -->
+    <RuleGroup name="detlab-file-delete" groupRelation="or">
+      <FileDeleteDetected onmatch="include">
+        <TargetFilename condition="begin with">C:\detlab\test-data\</TargetFilename>
+        <TargetFilename condition="end with">.detlab-dummy</TargetFilename>
+      </FileDeleteDetected>
+    </RuleGroup>
+  </EventFiltering>
+</Sysmon>

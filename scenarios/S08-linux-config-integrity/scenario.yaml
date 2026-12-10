@@ -1,0 +1,23 @@
+id: S08
+slug: S08-linux-config-integrity
+name: Unauthorized Sudoers Configuration Modification
+platform: linux
+target_agent: detlab-linux-endpoint
+mitre:
+  tactics:
+    - Privilege Escalation
+    - Defense Evasion
+  techniques:
+    - T1548
+detection_paradigm: signature
+telemetry:
+  source: fim_auditd
+  expected_decoder: auditd
+  archive_match: "99-detlab-s08-probe"
+entrypoints:
+  simulate: simulate.sh
+  benign: benign.sh
+  cleanup: cleanup.sh
+safety:
+  harmless_probe: true
+  network_restricted: "192.168.56.0/24"

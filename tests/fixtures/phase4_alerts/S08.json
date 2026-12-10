@@ -1,0 +1,78 @@
+{
+  "agent": {
+    "ip": "192.168.56.110",
+    "name": "detlab-linux-endpoint",
+    "id": "001"
+  },
+  "manager": {
+    "name": "wazuh.manager"
+  },
+  "data": {
+    "audit": {
+      "syscall": "268",
+      "auid": "1000",
+      "gid": "0",
+      "euid": "0",
+      "fsgid": "0",
+      "session": "35",
+      "pid": "10381",
+      "suid": "0",
+      "type": "SYSCALL",
+      "command": "install",
+      "ppid": "10380",
+      "fsuid": "0",
+      "exit": "0",
+      "uid": "0",
+      "cwd": "/home/detlab",
+      "egid": "0",
+      "exe": "/usr/bin/install",
+      "file": {
+        "inode": "19266",
+        "mode": "0100600",
+        "name": "/etc/sudoers.d/99-detlab-s08-probe"
+      },
+      "success": "yes",
+      "tty": "(none)",
+      "sgid": "0",
+      "id": "612",
+      "arch": "c000003e",
+      "key": "detlab_sudoers"
+    }
+  },
+  "rule": {
+    "firedtimes": 3,
+    "mail": true,
+    "level": 12,
+    "description": "Linux sudoers configuration write or attribute modification recorded by auditd.",
+    "groups": [
+      "custom_detections",
+      "audit",
+      "privilege_escalation"
+    ],
+    "mitre": {
+      "technique": [
+        "Abuse Elevation Control Mechanism"
+      ],
+      "id": [
+        "T1548"
+      ],
+      "tactic": [
+        "Privilege Escalation",
+        "Defense Evasion"
+      ]
+    },
+    "id": "100108"
+  },
+  "decoder": {
+    "parent": "auditd",
+    "name": "auditd"
+  },
+  "full_log": "type=SYSCALL msg=audit(1796902224.648:612): arch=c000003e syscall=268 success=yes exit=0 a0=ffffff9c a1=7ffd8d6c7e7e a2=120 a3=0 items=1 ppid=10380 pid=10381 auid=1000 uid=0 gid=0 euid=0 suid=0 fsuid=0 egid=0 sgid=0 fsgid=0 tty=(none) ses=35 comm=\"install\" exe=\"/usr/bin/install\" subj=unconfined key=\"detlab_sudoers\"\u001dARCH=x86_64 SYSCALL=fchmodat AUID=\"detlab\" UID=\"root\" GID=\"root\" EUID=\"root\" SUID=\"root\" FSUID=\"root\" EGID=\"root\" SGID=\"root\" FSGID=\"root\" type=CWD msg=audit(1796902224.648:612): cwd=\"/home/detlab\" type=PATH msg=audit(1796902224.648:612): item=0 name=\"/etc/sudoers.d/99-detlab-s08-probe\" inode=19266 dev=08:01 mode=0100600 ouid=0 ogid=0 rdev=00:00 nametype=NORMAL cap_fp=0 cap_fi=0 cap_fe=0 cap_fver=0 cap_frootid=0\u001dOUID=\"root\" OGID=\"root\" type=PROCTITLE msg=audit(1796902224.648:612): proctitle=696E7374616C6C002D6F00726F6F74002D6700726F6F74002D6D0030343430002F746D702F746D702E3247585338354E64416F002F6574632F7375646F6572732E642F39392D6465746C61622D7330382D70726F6265",
+  "input": {
+    "type": "log"
+  },
+  "@timestamp": "2026-12-10T11:30:26.019Z",
+  "location": "/var/log/audit/audit.log",
+  "id": "1796902226.3894585",
+  "timestamp": "2026-12-10T11:30:26.019+0000"
+}

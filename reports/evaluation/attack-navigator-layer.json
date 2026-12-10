@@ -1,0 +1,177 @@
+{
+  "name": "MITRE ATT&CK Detection Engineering Lab Coverage",
+  "versions": {
+    "attack": "16",
+    "navigator": "5.1.0",
+    "layer": "4.5"
+  },
+  "domain": "enterprise-attack",
+  "description": "Mapped vs empirically validated detection rules from actual lab runs.",
+  "sorting": 0,
+  "layout": {
+    "layout": "side",
+    "aggregateFunction": "average",
+    "showID": true,
+    "showName": true,
+    "showAggregateScores": false,
+    "countUnscored": false
+  },
+  "hideDisabled": false,
+  "techniques": [
+    {
+      "techniqueID": "T1046",
+      "score": 100,
+      "color": "#2e7d32",
+      "comment": "Status: validated | Validated scenarios: S06 | Rules: 7a1d5e10-9c41-4a8e-9b11-060606060001, 7a1d5e10-9c41-4a8e-9b11-060606060106, wazuh:100106",
+      "enabled": true,
+      "showSubtechniques": false,
+      "tactic": "discovery"
+    },
+    {
+      "techniqueID": "T1053",
+      "score": 100,
+      "color": "#2e7d32",
+      "comment": "Status: validated | Validated scenarios: S04 | Rules: 7a1d5e10-9c41-4a8e-9b11-040404040104, wazuh:100104",
+      "enabled": true,
+      "showSubtechniques": false,
+      "tactic": "execution"
+    },
+    {
+      "techniqueID": "T1053",
+      "score": 100,
+      "color": "#2e7d32",
+      "comment": "Status: validated | Validated scenarios: S04 | Rules: 7a1d5e10-9c41-4a8e-9b11-040404040104, wazuh:100104",
+      "enabled": true,
+      "showSubtechniques": false,
+      "tactic": "persistence"
+    },
+    {
+      "techniqueID": "T1053",
+      "score": 100,
+      "color": "#2e7d32",
+      "comment": "Status: validated | Validated scenarios: S04 | Rules: 7a1d5e10-9c41-4a8e-9b11-040404040104, wazuh:100104",
+      "enabled": true,
+      "showSubtechniques": false,
+      "tactic": "privilege-escalation"
+    },
+    {
+      "techniqueID": "T1059",
+      "score": 100,
+      "color": "#2e7d32",
+      "comment": "Status: validated | Validated scenarios: S02 | Rules: 7a1d5e10-9c41-4a8e-9b11-020202020102, wazuh:100102",
+      "enabled": true,
+      "showSubtechniques": false,
+      "tactic": "execution"
+    },
+    {
+      "techniqueID": "T1071",
+      "score": 100,
+      "color": "#2e7d32",
+      "comment": "Status: validated | Validated scenarios: S07 | Rules: 7a1d5e10-9c41-4a8e-9b11-070707070107, wazuh:100107",
+      "enabled": true,
+      "showSubtechniques": false,
+      "tactic": "command-and-control"
+    },
+    {
+      "techniqueID": "T1082",
+      "score": 100,
+      "color": "#2e7d32",
+      "comment": "Status: validated | Validated scenarios: S05 | Rules: 7a1d5e10-9c41-4a8e-9b11-050505050001, 7a1d5e10-9c41-4a8e-9b11-050505050105, wazuh:100105",
+      "enabled": true,
+      "showSubtechniques": false,
+      "tactic": "discovery"
+    },
+    {
+      "techniqueID": "T1098",
+      "score": 100,
+      "color": "#2e7d32",
+      "comment": "Status: validated | Validated scenarios: S03 | Rules: 7a1d5e10-9c41-4a8e-9b11-030303030002, 7a1d5e10-9c41-4a8e-9b11-030303030103, wazuh:100103",
+      "enabled": true,
+      "showSubtechniques": false,
+      "tactic": "persistence"
+    },
+    {
+      "techniqueID": "T1098",
+      "score": 100,
+      "color": "#2e7d32",
+      "comment": "Status: validated | Validated scenarios: S03 | Rules: 7a1d5e10-9c41-4a8e-9b11-030303030002, 7a1d5e10-9c41-4a8e-9b11-030303030103, wazuh:100103",
+      "enabled": true,
+      "showSubtechniques": false,
+      "tactic": "privilege-escalation"
+    },
+    {
+      "techniqueID": "T1110",
+      "score": 100,
+      "color": "#2e7d32",
+      "comment": "Status: validated | Validated scenarios: S01, S09 | Rules: 7a1d5e10-9c41-4a8e-9b11-010101010001, 7a1d5e10-9c41-4a8e-9b11-010101010101, 7a1d5e10-9c41-4a8e-9b11-090909090001, 7a1d5e10-9c41-4a8e-9b11-090909090109, wazuh:100101, wazuh:100109",
+      "enabled": true,
+      "showSubtechniques": false,
+      "tactic": "credential-access"
+    },
+    {
+      "techniqueID": "T1136",
+      "score": 100,
+      "color": "#2e7d32",
+      "comment": "Status: validated | Validated scenarios: S03 | Rules: 7a1d5e10-9c41-4a8e-9b11-030303030001, 7a1d5e10-9c41-4a8e-9b11-030303030103, wazuh:100103",
+      "enabled": true,
+      "showSubtechniques": false,
+      "tactic": "persistence"
+    },
+    {
+      "techniqueID": "T1543",
+      "score": 100,
+      "color": "#2e7d32",
+      "comment": "Status: validated | Validated scenarios: S10 | Rules: 7a1d5e10-9c41-4a8e-9b11-101010100110, wazuh:100110",
+      "enabled": true,
+      "showSubtechniques": false,
+      "tactic": "persistence"
+    },
+    {
+      "techniqueID": "T1543",
+      "score": 100,
+      "color": "#2e7d32",
+      "comment": "Status: validated | Validated scenarios: S10 | Rules: 7a1d5e10-9c41-4a8e-9b11-101010100110, wazuh:100110",
+      "enabled": true,
+      "showSubtechniques": false,
+      "tactic": "privilege-escalation"
+    },
+    {
+      "techniqueID": "T1548",
+      "score": 100,
+      "color": "#2e7d32",
+      "comment": "Status: validated | Validated scenarios: S08 | Rules: 7a1d5e10-9c41-4a8e-9b11-080808080108, wazuh:100108",
+      "enabled": true,
+      "showSubtechniques": false,
+      "tactic": "privilege-escalation"
+    },
+    {
+      "techniqueID": "T1548",
+      "score": 100,
+      "color": "#2e7d32",
+      "comment": "Status: validated | Validated scenarios: S08 | Rules: 7a1d5e10-9c41-4a8e-9b11-080808080108, wazuh:100108",
+      "enabled": true,
+      "showSubtechniques": false,
+      "tactic": "defense-evasion"
+    }
+  ],
+  "gradient": {
+    "colors": [
+      "#f9a825",
+      "#2e7d32"
+    ],
+    "minValue": 0,
+    "maxValue": 100
+  },
+  "legendItems": [
+    {
+      "label": "Empirically Validated (Live Lab Run)",
+      "color": "#2e7d32"
+    },
+    {
+      "label": "Mapped Rule Only (Unvalidated)",
+      "color": "#f9a825"
+    }
+  ],
+  "showTacticRowBackground": true,
+  "tacticRowBackground": "#dddddd"
+}

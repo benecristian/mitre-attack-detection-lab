@@ -1,0 +1,5 @@
+# Runtime dependencies for the detlab Python package (install inside .venv):
+#   py -3.12 -m venv .venv
+#   .venv\Scripts\pip install -r requirements.txt
+#   .venv\Scripts\pip install -e .
+PyYAML>=6.0.2,<7

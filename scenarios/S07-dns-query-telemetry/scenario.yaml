@@ -1,0 +1,23 @@
+id: S07
+slug: S07-dns-query-telemetry
+name: High-Entropy Subdomain DNS Queries
+platform: windows
+target_agent: detlab-win11
+mitre:
+  tactics:
+    - Command and Control
+  techniques:
+    - T1071
+detection_paradigm: behaviour
+telemetry:
+  source: sysmon_dns
+  expected_channel: "Microsoft-Windows-Sysmon/Operational"
+  expected_event_id: "22"
+  archive_match: "telemetry-check.invalid"
+entrypoints:
+  simulate: simulate.ps1
+  benign: benign.ps1
+  cleanup: cleanup.ps1
+safety:
+  harmless_probe: true
+  network_restricted: "192.168.56.0/24"

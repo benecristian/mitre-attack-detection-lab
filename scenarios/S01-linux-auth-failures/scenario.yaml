@@ -1,0 +1,22 @@
+id: S01
+slug: S01-linux-auth-failures
+name: Repeated Linux SSH Authentication Failures
+platform: linux
+target_agent: detlab-linux-endpoint
+mitre:
+  tactics:
+    - Credential Access
+  techniques:
+    - T1110
+detection_paradigm: threshold
+telemetry:
+  source: journald_sshd
+  expected_decoder: sshd
+  archive_match: "detlab_s01_probe"
+entrypoints:
+  simulate: simulate.sh
+  benign: benign.sh
+  cleanup: cleanup.sh
+safety:
+  harmless_probe: true
+  network_restricted: "192.168.56.0/24"

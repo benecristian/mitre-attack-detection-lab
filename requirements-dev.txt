@@ -1,0 +1,9 @@
+# Development, testing, and infrastructure dependencies (install into .venv, never globally):
+#   py -3.12 -m venv .venv
+#   .venv\Scripts\pip install -r requirements-dev.txt
+#   .venv\Scripts\pip install -e .
+-r requirements.txt
+pycdlib==1.14.0   # builds the cloud-init and Windows setup ISOs (pure Python)
+sigma-cli==4.1.2  # validates Sigma detection and correlation rule schemas (pySigma)
+pytest>=8.3,<9    # unit and integration test runner
+matplotlib>=3.9,<4  # evaluation visualizations from recorded runs

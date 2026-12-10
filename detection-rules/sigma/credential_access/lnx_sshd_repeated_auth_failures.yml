@@ -1,0 +1,47 @@
+title: Linux SSHD Single Authentication Failure
+name: lnx_sshd_single_auth_failure
+id: 7a1d5e10-9c41-4a8e-9b11-010101010001
+status: experimental
+description: Base rule matching an individual OpenSSH daemon authentication failure record in Linux auth/journald telemetry.
+references:
+    - https://attack.mitre.org/techniques/T1110/
+author: Cristian
+date: 2026-12-08
+tags:
+    - attack.credential-access
+    - attack.t1110
+logsource:
+    product: linux
+    service: sshd
+detection:
+    selection:
+        program: sshd
+        message|contains: 'Failed password for '
+    condition: selection
+falsepositives:
+    - Single mistyped interactive SSH password
+level: low
+---
+title: Repeated Linux SSHD Authentication Failures From Single Source
+id: 7a1d5e10-9c41-4a8e-9b11-010101010101
+status: experimental
+description: Detects five or more OpenSSH authentication failures originating from the same source IP within two minutes, indicating automated password guessing.
+references:
+    - https://attack.mitre.org/techniques/T1110/
+author: Cristian
+date: 2026-12-08
+tags:
+    - attack.credential-access
+    - attack.t1110
+correlation:
+    type: event_count
+    rules:
+        - lnx_sshd_single_auth_failure
+    group-by:
+        - SourceIp
+    timespan: 2m
+    condition:
+        gte: 5
+falsepositives:
+    - Misconfigured SSH automation or deployment runner retrying expired credentials rapidly
+level: high

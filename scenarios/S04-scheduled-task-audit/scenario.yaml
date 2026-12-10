@@ -1,0 +1,23 @@
+id: S04
+slug: S04-scheduled-task-audit
+name: Scheduled Task Referencing User-Writable Path
+platform: windows
+target_agent: detlab-win11
+mitre:
+  tactics:
+    - Persistence
+  techniques:
+    - T1053
+detection_paradigm: behaviour
+telemetry:
+  source: windows_taskscheduler
+  expected_channel: "Security"
+  expected_event_id: "4698"
+  archive_match: "detlab_s04_probe"
+entrypoints:
+  simulate: simulate.ps1
+  benign: benign.ps1
+  cleanup: cleanup.ps1
+safety:
+  harmless_probe: true
+  network_restricted: "192.168.56.0/24"

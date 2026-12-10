@@ -1,0 +1,29 @@
+title: Scheduled Task Created Referencing User-Writable Directory
+id: 7a1d5e10-9c41-4a8e-9b11-040404040104
+status: experimental
+description: Detects registration of a Windows scheduled task (Security Event 4698) whose XML definition invokes a script or binary from a user-writable directory.
+references:
+    - https://attack.mitre.org/techniques/T1053/
+    - https://learn.microsoft.com/en-us/previous-versions/windows/it-pro/windows-10/security/threat-protection/auditing/event-4698
+author: Cristian
+date: 2026-12-08
+tags:
+    - attack.persistence
+    - attack.t1053
+logsource:
+    product: windows
+    service: security
+detection:
+    selection_eid:
+        EventID: 4698
+    selection_writable_path:
+        TaskContent|contains:
+            - 'C:\Users\'
+            - '\AppData\Local\'
+            - '\AppData\Roaming\'
+            - 'C:\Windows\Temp\'
+            - 'C:\ProgramData\'
+    condition: selection_eid and selection_writable_path
+falsepositives:
+    - Per-user updater tasks registered by consumer installers under AppData
+level: high

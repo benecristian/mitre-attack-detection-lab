@@ -1,0 +1,13 @@
+# Scoped Linux auditd rules for the detection lab endpoint (detlab-wazuh).
+# Deliberately scoped to high-signal security paths rather than global execve
+# logging so container workloads on the Docker host do not flood audit.log.
+
+# S08: Monitor sudoers configuration for privilege-escalation tampering (T1548.003)
+-w /etc/sudoers -p wa -k detlab_sudoers
+-w /etc/sudoers.d/ -p wa -k detlab_sudoers
+
+# Identity and SSH configuration integrity (T1136.001, T1098)
+-w /etc/passwd -p wa -k detlab_identity
+-w /etc/shadow -p wa -k detlab_identity
+-w /etc/group -p wa -k detlab_identity
+-w /etc/ssh/sshd_config -p wa -k detlab_sshd_cfg

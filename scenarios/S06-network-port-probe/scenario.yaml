@@ -1,0 +1,23 @@
+id: S06
+slug: S06-network-port-probe
+name: Multi-Port Inbound Connection Probe Against Windows Host
+platform: network
+target_agent: detlab-win11
+mitre:
+  tactics:
+    - Discovery
+  techniques:
+    - T1046
+detection_paradigm: threshold
+telemetry:
+  source: windows_wfp
+  expected_channel: "Security"
+  expected_event_id: "5152"
+  archive_match: "5920"
+entrypoints:
+  simulate: simulate.sh
+  benign: benign.sh
+  cleanup: cleanup.sh
+safety:
+  harmless_probe: true
+  network_restricted: "192.168.56.120"

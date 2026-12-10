@@ -1,0 +1,213 @@
+<!--
+  MITRE ATT&CK-Based Detection Engineering Lab - Custom Wazuh Detection Rules
+  Rule ID range: 100101 - 100199
+  Primary alerting rules (one per scenario):
+    100101 - Repeated Linux SSHD authentication failures from single source (T1110)
+    100102 - Hidden-window PowerShell execution with encoded command (T1059)
+    100103 - Local account created and elevated to Administrators group (T1136, T1098)
+    100104 - Scheduled task created referencing user-writable directory (T1053)
+    100105 - Rapid burst of distinct discovery commands from single parent (T1082)
+    100106 - Multi-port inbound network service scan blocked by Windows Firewall (T1046)
+    100107 - Suspicious high-length leftmost DNS subdomain label query (T1071)
+    100108 - Linux sudoers configuration write via auditd (T1548)
+    100109 - Multi-account Windows network password spraying from single source (T1110)
+    100110 - Windows service installed with binary in user-writable directory (T1543)
+  Helper / correlation feeder rules: 100111 - 100119
+-->
+<group name="custom_detections,">
+
+  <!-- ===================================================================== -->
+  <!-- 100101: Linux SSHD Repeated Authentication Failures (Threshold)       -->
+  <!-- Sigma ID: 7a1d5e10-9c41-4a8e-9b11-010101010101                        -->
+  <!-- ===================================================================== -->
+  <rule id="100111" level="2">
+    <if_sid>5710,5716</if_sid>
+    <match>Failed password for </match>
+    <description>Linux SSHD single password authentication failure (correlation feeder).</description>
+    <group>authentication_failed,sshd,</group>
+  </rule>
+
+  <rule id="100101" level="10" frequency="5" timeframe="120">
+    <if_matched_sid>100111</if_matched_sid>
+    <same_source_ip />
+    <description>Repeated Linux SSHD authentication failures from single source IP (5+ in 120s).</description>
+    <mitre>
+      <id>T1110</id>
+    </mitre>
+    <group>authentication_failures,sshd,credential_access,</group>
+  </rule>
+
+  <!-- ===================================================================== -->
+  <!-- 100102: Hidden-Window PowerShell With Encoded Command (Behaviour)     -->
+  <!-- Sigma ID: 7a1d5e10-9c41-4a8e-9b11-020202020102                        -->
+  <!-- ===================================================================== -->
+  <rule id="100112" level="0">
+    <if_group>sysmon_event1|sysmon_eid1_detections</if_group>
+    <field name="win.eventdata.image" type="pcre2">(?i)\\+(powershell|pwsh)\.exe$</field>
+    <field name="win.eventdata.commandLine" type="pcre2">(?i)(?:-WindowStyle\s+Hid(?:den)?|[-/]w\s+Hid(?:den)?)(?:\s|$)</field>
+    <field name="win.eventdata.commandLine" type="pcre2">(?i)\s[-/](?:EncodedCommand|enco|enc|e)\s</field>
+    <description>PowerShell hidden-window encoded command branch (Image match).</description>
+  </rule>
+
+  <rule id="100113" level="0">
+    <if_group>sysmon_event1|sysmon_eid1_detections</if_group>
+    <field name="win.eventdata.originalFileName" type="pcre2">(?i)^(?:PowerShell\.EXE|pwsh\.dll)$</field>
+    <field name="win.eventdata.commandLine" type="pcre2">(?i)(?:-WindowStyle\s+Hid(?:den)?|[-/]w\s+Hid(?:den)?)(?:\s|$)</field>
+    <field name="win.eventdata.commandLine" type="pcre2">(?i)\s[-/](?:EncodedCommand|enco|enc|e)\s</field>
+    <description>PowerShell hidden-window encoded command branch (OriginalFileName match).</description>
+  </rule>
+
+  <rule id="100102" level="10">
+    <if_sid>100112,100113</if_sid>
+    <description>Hidden-window PowerShell execution with Base64-encoded command flags.</description>
+    <mitre>
+      <id>T1059</id>
+    </mitre>
+    <group>sysmon,sysmon_eid1_detections,execution,</group>
+  </rule>
+
+  <!-- ===================================================================== -->
+  <!-- 100103: Local Account Created & Elevated to Admins (Correlation)      -->
+  <!-- Sigma ID: 7a1d5e10-9c41-4a8e-9b11-030303030103                        -->
+  <!-- ===================================================================== -->
+  <rule id="100103" level="12" frequency="2" timeframe="300">
+    <if_sid>60154</if_sid>
+    <field name="win.system.eventID">^4732$</field>
+    <if_matched_sid>60109</if_matched_sid>
+    <same_field>win.eventdata.subjectUserName</same_field>
+    <description>Local user account created and member added to local Administrators group within 5 minutes by same actor.</description>
+    <mitre>
+      <id>T1136</id>
+      <id>T1098</id>
+    </mitre>
+    <group>windows_security,account_changed,persistence,privilege_escalation,</group>
+  </rule>
+
+  <!-- ===================================================================== -->
+  <!-- 100104: Scheduled Task Referencing User-Writable Path (Behaviour)     -->
+  <!-- Sigma ID: 7a1d5e10-9c41-4a8e-9b11-040404040104                        -->
+  <!-- ===================================================================== -->
+  <rule id="100104" level="10">
+    <if_sid>60228</if_sid>
+    <field name="win.eventdata.taskContent" type="pcre2">(?i)(?:C:\\+Users\\+|\\+AppData\\+(?:Local|Roaming)\\+|C:\\+Windows\\+Temp\\+|C:\\+ProgramData\\+)</field>
+    <description>Windows scheduled task created referencing a user-writable directory.</description>
+    <mitre>
+      <id>T1053</id>
+    </mitre>
+    <group>windows_security,persistence,</group>
+  </rule>
+
+  <!-- ===================================================================== -->
+  <!-- 100105: Rapid Burst of Distinct Discovery Commands (Correlation)      -->
+  <!-- Sigma ID: 7a1d5e10-9c41-4a8e-9b11-050505050105                        -->
+  <!-- ===================================================================== -->
+  <rule id="100115" level="2">
+    <if_group>sysmon_event1|sysmon_eid1_detections</if_group>
+    <field name="win.eventdata.image" type="pcre2">(?i)\\+(?:whoami|hostname|ipconfig|systeminfo|net|net1|nltest|quser)\.exe$</field>
+    <description>Built-in Windows system discovery utility executed (correlation feeder).</description>
+    <group>sysmon,discovery,</group>
+  </rule>
+
+  <rule id="100105" level="10" frequency="4" timeframe="60">
+    <if_matched_sid>100115</if_matched_sid>
+    <same_field>win.eventdata.parentProcessGuid</same_field>
+    <different_field>win.eventdata.image</different_field>
+    <description>Rapid burst of 4+ distinct Windows discovery utilities spawned from single parent process within 60s.</description>
+    <mitre>
+      <id>T1082</id>
+    </mitre>
+    <group>sysmon,discovery,</group>
+  </rule>
+
+  <!-- ===================================================================== -->
+  <!-- 100106: Multi-Port Inbound WFP Drops From Single Source (Correlation) -->
+  <!-- Sigma ID: 7a1d5e10-9c41-4a8e-9b11-060606060106                        -->
+  <!-- ===================================================================== -->
+  <rule id="100116" level="2">
+    <if_sid>60104</if_sid>
+    <field name="win.system.eventID">^5152$|^5157$</field>
+    <field name="win.eventdata.direction">^%%14592$</field>
+    <description>Windows Filtering Platform inbound packet drop (correlation feeder).</description>
+    <group>windows_security,firewall_drop,</group>
+  </rule>
+
+  <rule id="100106" level="8" frequency="6" timeframe="60">
+    <if_matched_sid>100116</if_matched_sid>
+    <same_field>win.eventdata.sourceAddress</same_field>
+    <different_field>win.eventdata.destPort</different_field>
+    <description>Multi-port inbound network service scan blocked by Windows Filtering Platform (6+ distinct ports in 60s).</description>
+    <mitre>
+      <id>T1046</id>
+    </mitre>
+    <group>windows_security,firewall_drop,discovery,</group>
+  </rule>
+
+  <!-- ===================================================================== -->
+  <!-- 100107: Suspicious High-Length Leftmost DNS Label (Behaviour)         -->
+  <!-- Sigma ID: 7a1d5e10-9c41-4a8e-9b11-070707070107                        -->
+  <!-- ===================================================================== -->
+  <rule id="100107" level="8">
+    <if_sid>61650</if_sid>
+    <field name="win.eventdata.queryName" type="pcre2">^[A-Za-z0-9_-]{32,}\.</field>
+    <field name="win.eventdata.queryName" type="pcre2" negate="yes">(?i)(?:\._domainkey\.|\.ip6\.arpa$|\.in-addr\.arpa$)</field>
+    <description>Suspicious DNS query with high-length (32+ char) leftmost subdomain label.</description>
+    <mitre>
+      <id>T1071</id>
+    </mitre>
+    <group>sysmon,sysmon_event_22,command_and_control,</group>
+  </rule>
+
+  <!-- ===================================================================== -->
+  <!-- 100108: Linux Sudoers Configuration Write via Auditd (Signature)      -->
+  <!-- Sigma ID: 7a1d5e10-9c41-4a8e-9b11-080808080108                        -->
+  <!-- ===================================================================== -->
+  <rule id="100108" level="12">
+    <if_sid>80700</if_sid>
+    <field name="audit.type">^SYSCALL$</field>
+    <field name="audit.success">^yes$</field>
+    <field name="audit.file.name" type="pcre2">^/etc/sudoers(?:/|$|\.d/)</field>
+    <description>Linux sudoers configuration write or attribute modification recorded by auditd.</description>
+    <mitre>
+      <id>T1548</id>
+    </mitre>
+    <group>audit,privilege_escalation,</group>
+  </rule>
+
+  <!-- ===================================================================== -->
+  <!-- 100109: Multi-Account Windows Network Password Spray (Correlation)    -->
+  <!-- Sigma ID: 7a1d5e10-9c41-4a8e-9b11-090909090109                        -->
+  <!-- ===================================================================== -->
+  <rule id="100119" level="2">
+    <if_sid>60122</if_sid>
+    <field name="win.eventdata.logonType">^3$</field>
+    <description>Windows failed network logon Type 3 (correlation feeder).</description>
+    <group>windows_security,authentication_failed,</group>
+  </rule>
+
+  <rule id="100109" level="10" frequency="4" timeframe="120">
+    <if_matched_sid>100119</if_matched_sid>
+    <same_field>win.eventdata.ipAddress</same_field>
+    <different_field>win.eventdata.targetUserName</different_field>
+    <description>Multi-account Windows network password spraying from single source IP (4+ distinct accounts in 120s).</description>
+    <mitre>
+      <id>T1110</id>
+    </mitre>
+    <group>windows_security,authentication_failures,credential_access,</group>
+  </rule>
+
+  <!-- ===================================================================== -->
+  <!-- 100110: Windows Service Installed In User-Writable Path (Behaviour)   -->
+  <!-- Sigma ID: 7a1d5e10-9c41-4a8e-9b11-101010100110                        -->
+  <!-- ===================================================================== -->
+  <rule id="100110" level="10">
+    <if_sid>60103</if_sid>
+    <field name="win.system.eventID">^4697$</field>
+    <field name="win.eventdata.serviceFileName" type="pcre2">(?i)(?:C:\\+Users\\+|\\+AppData\\+(?:Local|Roaming)\\+|C:\\+Windows\\+Temp\\+|C:\\+ProgramData\\+)</field>
+    <description>Windows service installed referencing binary in user-writable directory.</description>
+    <mitre>
+      <id>T1543</id>
+    </mitre>
+    <group>windows_security,persistence,privilege_escalation,</group>
+  </rule>
+
+</group>

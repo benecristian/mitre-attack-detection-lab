@@ -1,0 +1,42 @@
+title: Hidden Window PowerShell Execution With Encoded Command
+id: 7a1d5e10-9c41-4a8e-9b11-020202020102
+status: experimental
+description: Detects PowerShell invoked simultaneously with hidden-window arguments and Base64-encoded command flags, a common execution pattern used to conceal script payloads.
+references:
+    - https://attack.mitre.org/techniques/T1059/
+    - https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.core/about/about_powershell_exe
+author: Cristian
+date: 2026-12-08
+tags:
+    - attack.execution
+    - attack.t1059
+logsource:
+    category: process_creation
+    product: windows
+detection:
+    selection_img:
+        - Image|endswith:
+              - '\powershell.exe'
+              - '\pwsh.exe'
+        - OriginalFileName:
+              - 'PowerShell.EXE'
+              - 'pwsh.dll'
+    selection_hidden:
+        CommandLine|contains:
+            - '-WindowStyle Hidden'
+            - '-WindowStyle hid'
+            - '-w Hidden'
+            - '-w hid'
+            - '/w Hidden'
+    selection_encoded:
+        CommandLine|contains:
+            - ' -EncodedCommand '
+            - ' -enc '
+            - ' -enco '
+            - ' -e '
+            - ' /EncodedCommand '
+            - ' /enc '
+    condition: selection_img and selection_hidden and selection_encoded
+falsepositives:
+    - Endpoint management agents wrapping silent administrative scripts with both hidden window and Base64 arguments
+level: high

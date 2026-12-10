@@ -1,0 +1,19 @@
+# cloud-init network-config (Netplan v2 syntax) for the Wazuh SIEM VM.
+# Interfaces are matched by the fixed MAC addresses set by New-WazuhVM.ps1 and
+# given readable names:
+#   nat0 - VirtualBox NAT: outbound internet for package/image downloads only.
+#   lab0 - VirtualBox host-only network: ALL lab traffic (agents, dashboard, API).
+version: 2
+ethernets:
+  nat0:
+    match:
+      macaddress: "__MAC_NAT__"
+    set-name: nat0
+    dhcp4: true
+  lab0:
+    match:
+      macaddress: "__MAC_LAB__"
+    set-name: lab0
+    dhcp4: false
+    addresses:
+      - __LAB_IP__/24

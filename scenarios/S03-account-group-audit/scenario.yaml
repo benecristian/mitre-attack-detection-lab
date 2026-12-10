@@ -1,0 +1,25 @@
+id: S03
+slug: S03-account-group-audit
+name: Local Account Creation and Privileged Group Addition
+platform: windows
+target_agent: detlab-win11
+mitre:
+  tactics:
+    - Persistence
+    - Privilege Escalation
+  techniques:
+    - T1136
+    - T1098
+detection_paradigm: correlation
+telemetry:
+  source: windows_security
+  expected_channel: "Security"
+  expected_event_id: "4720"
+  archive_match: "detlab_s03_user"
+entrypoints:
+  simulate: simulate.ps1
+  benign: benign.ps1
+  cleanup: cleanup.ps1
+safety:
+  harmless_probe: true
+  network_restricted: "192.168.56.0/24"

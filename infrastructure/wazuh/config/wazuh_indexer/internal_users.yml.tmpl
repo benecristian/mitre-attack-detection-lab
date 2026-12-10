@@ -1,0 +1,26 @@
+---
+# Internal OpenSearch user database rendered by Deploy-Wazuh.ps1 before first start.
+# Demo accounts not needed by the lab (kibanaro, logstash, snapshotrestore) are omitted;
+# 'readall' is retained with a generated password for read-only Python queries.
+_meta:
+  type: "internalusers"
+  config_version: 2
+
+admin:
+  hash: "__ADMIN_HASH__"
+  reserved: true
+  backend_roles:
+    - "admin"
+  description: "Lab administrator (manager/dashboard internal & admin tasks)"
+
+kibanaserver:
+  hash: "__KIBANASERVER_HASH__"
+  reserved: true
+  description: "Wazuh Dashboard service account"
+
+readall:
+  hash: "__READALL_HASH__"
+  reserved: false
+  backend_roles:
+    - "readall"
+  description: "Read-only indexer account for detlab Python tooling"

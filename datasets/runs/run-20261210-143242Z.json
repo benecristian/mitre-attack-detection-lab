@@ -1,0 +1,475 @@
+{
+    "run_id":  "eval-20261210-143242Z",
+    "generated_utc":  "2026-12-10T14:32:42Z",
+    "wazuh_version":  "4.14.11",
+    "frozen_ruleset_sha256":  {
+                                  "wazuh_xml_sha256":  "351d9bba93ee4bbcd064aaaecdb9cd9f291a4b7ec306465307c83d5d1630eff0",
+                                  "sigma_bundle_sha256":  "776e737f3d67af01ae4aa4ef521a7a96e39b446fcc815ad6e0ed76dc3b21f626"
+                              },
+    "idle_baseline":  {
+                          "start_utc":  "2026-12-10T14:25:43Z",
+                          "end_utc":  "2026-12-10T14:27:43Z",
+                          "duration_seconds":  120,
+                          "archived_total":  88,
+                          "archived_win11":  45,
+                          "archived_linux":  40,
+                          "custom_fp_alerts":  0,
+                          "custom_fp_rules":  [
+
+                                              ]
+                      },
+    "records":  [
+                    {
+                        "scenario_id":  "S01",
+                        "case_label":  "benign-twin",
+                        "expected_positive":  false,
+                        "expected_rule_id":  "100101",
+                        "expected_mitre_ids":  [
+                                                   "T1110"
+                                               ],
+                        "event_generated":  true,
+                        "telemetry_collected":  true,
+                        "rule_matched":  false,
+                        "alert_generated":  false,
+                        "mitre_mapped":  false,
+                        "observed_rule_ids":  [
+
+                                              ],
+                        "notes":  "0 custom alerts"
+                    },
+                    {
+                        "scenario_id":  "S02",
+                        "case_label":  "benign-twin",
+                        "expected_positive":  false,
+                        "expected_rule_id":  "100102",
+                        "expected_mitre_ids":  [
+                                                   "T1059"
+                                               ],
+                        "event_generated":  true,
+                        "telemetry_collected":  true,
+                        "rule_matched":  false,
+                        "alert_generated":  false,
+                        "mitre_mapped":  false,
+                        "observed_rule_ids":  [
+
+                                              ],
+                        "notes":  "0 custom alerts"
+                    },
+                    {
+                        "scenario_id":  "S03",
+                        "case_label":  "benign-twin",
+                        "expected_positive":  false,
+                        "expected_rule_id":  "100103",
+                        "expected_mitre_ids":  [
+                                                   "T1136",
+                                                   "T1098"
+                                               ],
+                        "event_generated":  true,
+                        "telemetry_collected":  true,
+                        "rule_matched":  false,
+                        "alert_generated":  false,
+                        "mitre_mapped":  false,
+                        "observed_rule_ids":  [
+
+                                              ],
+                        "notes":  "0 custom alerts"
+                    },
+                    {
+                        "scenario_id":  "S04",
+                        "case_label":  "benign-twin",
+                        "expected_positive":  false,
+                        "expected_rule_id":  "100104",
+                        "expected_mitre_ids":  [
+                                                   "T1053"
+                                               ],
+                        "event_generated":  true,
+                        "telemetry_collected":  true,
+                        "rule_matched":  false,
+                        "alert_generated":  false,
+                        "mitre_mapped":  false,
+                        "observed_rule_ids":  [
+
+                                              ],
+                        "notes":  "0 custom alerts"
+                    },
+                    {
+                        "scenario_id":  "S05",
+                        "case_label":  "benign-twin",
+                        "expected_positive":  false,
+                        "expected_rule_id":  "100105",
+                        "expected_mitre_ids":  [
+                                                   "T1082"
+                                               ],
+                        "event_generated":  true,
+                        "telemetry_collected":  true,
+                        "rule_matched":  false,
+                        "alert_generated":  false,
+                        "mitre_mapped":  false,
+                        "observed_rule_ids":  [
+
+                                              ],
+                        "notes":  "0 custom alerts"
+                    },
+                    {
+                        "scenario_id":  "S06",
+                        "case_label":  "benign-twin",
+                        "expected_positive":  false,
+                        "expected_rule_id":  "100106",
+                        "expected_mitre_ids":  [
+                                                   "T1046"
+                                               ],
+                        "event_generated":  true,
+                        "telemetry_collected":  true,
+                        "rule_matched":  false,
+                        "alert_generated":  false,
+                        "mitre_mapped":  false,
+                        "observed_rule_ids":  [
+
+                                              ],
+                        "notes":  "0 custom alerts"
+                    },
+                    {
+                        "scenario_id":  "S07",
+                        "case_label":  "benign-twin",
+                        "expected_positive":  false,
+                        "expected_rule_id":  "100107",
+                        "expected_mitre_ids":  [
+                                                   "T1071"
+                                               ],
+                        "event_generated":  true,
+                        "telemetry_collected":  true,
+                        "rule_matched":  false,
+                        "alert_generated":  false,
+                        "mitre_mapped":  false,
+                        "observed_rule_ids":  [
+
+                                              ],
+                        "notes":  "0 custom alerts"
+                    },
+                    {
+                        "scenario_id":  "S08",
+                        "case_label":  "benign-twin",
+                        "expected_positive":  false,
+                        "expected_rule_id":  "100108",
+                        "expected_mitre_ids":  [
+                                                   "T1548"
+                                               ],
+                        "event_generated":  true,
+                        "telemetry_collected":  true,
+                        "rule_matched":  false,
+                        "alert_generated":  false,
+                        "mitre_mapped":  false,
+                        "observed_rule_ids":  [
+
+                                              ],
+                        "notes":  "0 custom alerts"
+                    },
+                    {
+                        "scenario_id":  "S09",
+                        "case_label":  "benign-twin",
+                        "expected_positive":  false,
+                        "expected_rule_id":  "100109",
+                        "expected_mitre_ids":  [
+                                                   "T1110"
+                                               ],
+                        "event_generated":  true,
+                        "telemetry_collected":  true,
+                        "rule_matched":  false,
+                        "alert_generated":  false,
+                        "mitre_mapped":  false,
+                        "observed_rule_ids":  [
+
+                                              ],
+                        "notes":  "0 custom alerts"
+                    },
+                    {
+                        "scenario_id":  "S10",
+                        "case_label":  "benign-twin",
+                        "expected_positive":  false,
+                        "expected_rule_id":  "100110",
+                        "expected_mitre_ids":  [
+                                                   "T1543"
+                                               ],
+                        "event_generated":  true,
+                        "telemetry_collected":  true,
+                        "rule_matched":  false,
+                        "alert_generated":  false,
+                        "mitre_mapped":  false,
+                        "observed_rule_ids":  [
+
+                                              ],
+                        "notes":  "0 custom alerts"
+                    },
+                    {
+                        "scenario_id":  "S01",
+                        "case_label":  "primary-sim",
+                        "expected_positive":  true,
+                        "expected_rule_id":  "100101",
+                        "expected_mitre_ids":  [
+                                                   "T1110"
+                                               ],
+                        "event_generated":  true,
+                        "telemetry_collected":  true,
+                        "rule_matched":  true,
+                        "alert_generated":  true,
+                        "mitre_mapped":  true,
+                        "observed_rule_ids":  [
+                                                  "100101"
+                                              ],
+                        "notes":  "Primary scenario (threshold)"
+                    },
+                    {
+                        "scenario_id":  "S02",
+                        "case_label":  "primary-sim",
+                        "expected_positive":  true,
+                        "expected_rule_id":  "100102",
+                        "expected_mitre_ids":  [
+                                                   "T1059"
+                                               ],
+                        "event_generated":  true,
+                        "telemetry_collected":  true,
+                        "rule_matched":  true,
+                        "alert_generated":  true,
+                        "mitre_mapped":  true,
+                        "observed_rule_ids":  [
+                                                  "100102"
+                                              ],
+                        "notes":  "Primary scenario (behaviour)"
+                    },
+                    {
+                        "scenario_id":  "S03",
+                        "case_label":  "primary-sim",
+                        "expected_positive":  true,
+                        "expected_rule_id":  "100103",
+                        "expected_mitre_ids":  [
+                                                   "T1136",
+                                                   "T1098"
+                                               ],
+                        "event_generated":  true,
+                        "telemetry_collected":  true,
+                        "rule_matched":  true,
+                        "alert_generated":  true,
+                        "mitre_mapped":  true,
+                        "observed_rule_ids":  [
+                                                  "100103"
+                                              ],
+                        "notes":  "Primary scenario (correlation)"
+                    },
+                    {
+                        "scenario_id":  "S04",
+                        "case_label":  "primary-sim",
+                        "expected_positive":  true,
+                        "expected_rule_id":  "100104",
+                        "expected_mitre_ids":  [
+                                                   "T1053"
+                                               ],
+                        "event_generated":  true,
+                        "telemetry_collected":  true,
+                        "rule_matched":  true,
+                        "alert_generated":  true,
+                        "mitre_mapped":  true,
+                        "observed_rule_ids":  [
+                                                  "100104"
+                                              ],
+                        "notes":  "Primary scenario (behaviour)"
+                    },
+                    {
+                        "scenario_id":  "S05",
+                        "case_label":  "primary-sim",
+                        "expected_positive":  true,
+                        "expected_rule_id":  "100105",
+                        "expected_mitre_ids":  [
+                                                   "T1082"
+                                               ],
+                        "event_generated":  true,
+                        "telemetry_collected":  true,
+                        "rule_matched":  true,
+                        "alert_generated":  true,
+                        "mitre_mapped":  true,
+                        "observed_rule_ids":  [
+                                                  "100105"
+                                              ],
+                        "notes":  "Primary scenario (correlation)"
+                    },
+                    {
+                        "scenario_id":  "S06",
+                        "case_label":  "primary-sim",
+                        "expected_positive":  true,
+                        "expected_rule_id":  "100106",
+                        "expected_mitre_ids":  [
+                                                   "T1046"
+                                               ],
+                        "event_generated":  true,
+                        "telemetry_collected":  true,
+                        "rule_matched":  true,
+                        "alert_generated":  true,
+                        "mitre_mapped":  true,
+                        "observed_rule_ids":  [
+                                                  "100106"
+                                              ],
+                        "notes":  "Primary scenario (correlation)"
+                    },
+                    {
+                        "scenario_id":  "S07",
+                        "case_label":  "primary-sim",
+                        "expected_positive":  true,
+                        "expected_rule_id":  "100107",
+                        "expected_mitre_ids":  [
+                                                   "T1071"
+                                               ],
+                        "event_generated":  true,
+                        "telemetry_collected":  true,
+                        "rule_matched":  true,
+                        "alert_generated":  true,
+                        "mitre_mapped":  true,
+                        "observed_rule_ids":  [
+                                                  "100107"
+                                              ],
+                        "notes":  "Primary scenario (behaviour)"
+                    },
+                    {
+                        "scenario_id":  "S08",
+                        "case_label":  "primary-sim",
+                        "expected_positive":  true,
+                        "expected_rule_id":  "100108",
+                        "expected_mitre_ids":  [
+                                                   "T1548"
+                                               ],
+                        "event_generated":  true,
+                        "telemetry_collected":  true,
+                        "rule_matched":  true,
+                        "alert_generated":  true,
+                        "mitre_mapped":  true,
+                        "observed_rule_ids":  [
+                                                  "100108"
+                                              ],
+                        "notes":  "Primary scenario (signature)"
+                    },
+                    {
+                        "scenario_id":  "S09",
+                        "case_label":  "primary-sim",
+                        "expected_positive":  true,
+                        "expected_rule_id":  "100109",
+                        "expected_mitre_ids":  [
+                                                   "T1110"
+                                               ],
+                        "event_generated":  true,
+                        "telemetry_collected":  true,
+                        "rule_matched":  true,
+                        "alert_generated":  true,
+                        "mitre_mapped":  true,
+                        "observed_rule_ids":  [
+                                                  "100109"
+                                              ],
+                        "notes":  "Primary scenario (correlation)"
+                    },
+                    {
+                        "scenario_id":  "S10",
+                        "case_label":  "primary-sim",
+                        "expected_positive":  true,
+                        "expected_rule_id":  "100110",
+                        "expected_mitre_ids":  [
+                                                   "T1543"
+                                               ],
+                        "event_generated":  true,
+                        "telemetry_collected":  true,
+                        "rule_matched":  true,
+                        "alert_generated":  true,
+                        "mitre_mapped":  true,
+                        "observed_rule_ids":  [
+                                                  "100110"
+                                              ],
+                        "notes":  "Primary scenario (behaviour)"
+                    },
+                    {
+                        "scenario_id":  "S02",
+                        "case_label":  "variant-abbreviated-flags",
+                        "expected_positive":  true,
+                        "expected_rule_id":  "100102",
+                        "expected_mitre_ids":  [
+                                                   "T1059"
+                                               ],
+                        "event_generated":  true,
+                        "telemetry_collected":  true,
+                        "rule_matched":  false,
+                        "alert_generated":  false,
+                        "mitre_mapped":  false,
+                        "observed_rule_ids":  [
+
+                                              ],
+                        "notes":  "Stage M miss (C=PASS): PowerShell Hidden + Encoded Using Abbreviated Flags (-win h -ec)"
+                    },
+                    {
+                        "scenario_id":  "S04",
+                        "case_label":  "variant-register-scheduled-task",
+                        "expected_positive":  true,
+                        "expected_rule_id":  "100104",
+                        "expected_mitre_ids":  [
+                                                   "T1053"
+                                               ],
+                        "event_generated":  true,
+                        "telemetry_collected":  true,
+                        "rule_matched":  true,
+                        "alert_generated":  true,
+                        "mitre_mapped":  true,
+                        "observed_rule_ids":  [
+                                                  "100104"
+                                              ],
+                        "notes":  "Generalized (tool_substitution): Scheduled Task via Register-ScheduledTask Pointing to C:\\ProgramData"
+                    },
+                    {
+                        "scenario_id":  "S07",
+                        "case_label":  "variant-24char-hex-dns",
+                        "expected_positive":  true,
+                        "expected_rule_id":  "100107",
+                        "expected_mitre_ids":  [
+                                                   "T1071"
+                                               ],
+                        "event_generated":  true,
+                        "telemetry_collected":  true,
+                        "rule_matched":  false,
+                        "alert_generated":  false,
+                        "mitre_mapped":  false,
+                        "observed_rule_ids":  [
+
+                                              ],
+                        "notes":  "Stage M miss (C=PASS): High-Entropy 24-Char Hex Subdomain DNS Queries (.invalid)"
+                    },
+                    {
+                        "scenario_id":  "S08",
+                        "case_label":  "variant-sudo-tee-dropin",
+                        "expected_positive":  true,
+                        "expected_rule_id":  "100108",
+                        "expected_mitre_ids":  [
+                                                   "T1548"
+                                               ],
+                        "event_generated":  true,
+                        "telemetry_collected":  true,
+                        "rule_matched":  true,
+                        "alert_generated":  true,
+                        "mitre_mapped":  true,
+                        "observed_rule_ids":  [
+                                                  "100108"
+                                              ],
+                        "notes":  "Generalized (tool_substitution): Sudoers Drop-In Written via sudo tee Instead of install"
+                    },
+                    {
+                        "scenario_id":  "S10",
+                        "case_label":  "variant-new-service-cmdlet",
+                        "expected_positive":  true,
+                        "expected_rule_id":  "100110",
+                        "expected_mitre_ids":  [
+                                                   "T1543"
+                                               ],
+                        "event_generated":  true,
+                        "telemetry_collected":  true,
+                        "rule_matched":  true,
+                        "alert_generated":  true,
+                        "mitre_mapped":  true,
+                        "observed_rule_ids":  [
+                                                  "100110"
+                                              ],
+                        "notes":  "Generalized (tool_substitution): Service Registered via New-Service Pointing to C:\\Windows\\Temp"
+                    }
+                ]
+}

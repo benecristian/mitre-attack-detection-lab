@@ -1,0 +1,57 @@
+{
+  "agent": {
+    "ip": "192.168.56.110",
+    "name": "detlab-linux-endpoint",
+    "id": "001"
+  },
+  "data": {
+    "srcuser": "detlab_s01_probe",
+    "srcip": "192.168.56.110"
+  },
+  "rule": {
+    "firedtimes": 1,
+    "mail": false,
+    "level": 10,
+    "description": "Repeated Linux SSHD authentication failures from single source IP (5+ in 120s).",
+    "groups": [
+      "custom_detections",
+      "authentication_failures",
+      "sshd",
+      "credential_access"
+    ],
+    "mitre": {
+      "technique": [
+        "Brute Force"
+      ],
+      "id": [
+        "T1110"
+      ],
+      "tactic": [
+        "Credential Access"
+      ]
+    },
+    "id": "100101",
+    "frequency": 5
+  },
+  "full_log": "Dec 10 11:29:16 detlab-wazuh sshd[9975]: Failed password for invalid user detlab_s01_probe from 192.168.56.110 port 51104 ssh2",
+  "id": "1796902158.2412732",
+  "timestamp": "2026-12-10T11:29:18.117+0000",
+  "predecoder": {
+    "hostname": "detlab-wazuh",
+    "program_name": "sshd",
+    "timestamp": "Dec 10 11:29:16"
+  },
+  "previous_output": "Dec 10 11:29:16 detlab-wazuh sshd[9975]: Failed password for invalid user detlab_s01_probe from 192.168.56.110 port 51103 ssh2\nDec 10 11:29:16 detlab-wazuh sshd[9975]: Failed password for invalid user detlab_s01_probe from 192.168.56.110 port 51102 ssh2\nDec 10 11:29:16 detlab-wazuh sshd[9975]: Failed password for invalid user detlab_s01_probe from 192.168.56.110 port 51101 ssh2\nDec 10 11:28:33 detlab-wazuh sshd[9643]: Failed password for invalid user detlab_benign_typo from 192.168.56.110 port 51999 ssh2",
+  "manager": {
+    "name": "wazuh.manager"
+  },
+  "decoder": {
+    "parent": "sshd",
+    "name": "sshd"
+  },
+  "input": {
+    "type": "log"
+  },
+  "@timestamp": "2026-12-10T11:29:18.117Z",
+  "location": "journald"
+}

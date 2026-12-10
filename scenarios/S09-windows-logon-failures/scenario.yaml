@@ -1,0 +1,23 @@
+id: S09
+slug: S09-windows-logon-failures
+name: Repeated Failed Windows Logons Across Distinct Accounts
+platform: windows
+target_agent: detlab-win11
+mitre:
+  tactics:
+    - Credential Access
+  techniques:
+    - T1110
+detection_paradigm: threshold
+telemetry:
+  source: windows_security
+  expected_channel: "Security"
+  expected_event_id: "4625"
+  archive_match: "s09_fakeuser_"
+entrypoints:
+  simulate: simulate.ps1
+  benign: benign.ps1
+  cleanup: cleanup.ps1
+safety:
+  harmless_probe: true
+  network_restricted: "127.0.0.1"

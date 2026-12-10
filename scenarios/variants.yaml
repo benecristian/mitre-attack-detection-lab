@@ -1,0 +1,94 @@
+# Held-out evaluation variants executed against frozen Phase 4 detection rules.
+# Tests both tool-substitution generalization (V04, V08, V10) and realistic
+# static-rule evasion boundaries (V02, V07).
+
+schema_version: "1.0"
+variants:
+  - variant_id: "V02"
+    scenario_id: "S02"
+    case_label: "variant-abbreviated-flags"
+    name: "PowerShell Hidden + Encoded Using Abbreviated Flags (-win h -ec)"
+    platform: "windows"
+    target_agent: "detlab-win11"
+    expected_rule_id: "100102"
+    expected_mitre_ids:
+      - "T1059"
+    category: "evasion_boundary"
+    hypothesis: "Tests whether frozen static CLI matching generalizes to abbreviated PowerShell flags (-win h -ec)."
+    telemetry:
+      expected_channel: "Microsoft-Windows-Sysmon/Operational"
+      expected_event_id: "1"
+      archive_match: "noni"
+    simulate: "scenarios/S02-powershell-cli-telemetry/variants/v02_abbreviated_flags.ps1"
+    cleanup: "scenarios/S02-powershell-cli-telemetry/cleanup.ps1"
+
+  - variant_id: "V04"
+    scenario_id: "S04"
+    case_label: "variant-register-scheduled-task"
+    name: "Scheduled Task via Register-ScheduledTask Pointing to C:\\ProgramData"
+    platform: "windows"
+    target_agent: "detlab-win11"
+    expected_rule_id: "100104"
+    expected_mitre_ids:
+      - "T1053"
+    category: "tool_substitution"
+    hypothesis: "Tests whether EID 4698 behaviour detection generalizes when switching from schtasks.exe to PowerShell CIM cmdlet and C:\\ProgramData."
+    telemetry:
+      expected_channel: "Security"
+      expected_event_id: "4698"
+      archive_match: "detlab_v04_variant"
+    simulate: "scenarios/S04-scheduled-task-audit/variants/v04_register_scheduled_task.ps1"
+    cleanup: "scenarios/S04-scheduled-task-audit/variants/v04_cleanup.ps1"
+
+  - variant_id: "V07"
+    scenario_id: "S07"
+    case_label: "variant-24char-hex-dns"
+    name: "High-Entropy 24-Char Hex Subdomain DNS Queries (.invalid)"
+    platform: "windows"
+    target_agent: "detlab-win11"
+    expected_rule_id: "100107"
+    expected_mitre_ids:
+      - "T1071"
+    category: "evasion_boundary"
+    hypothesis: "Tests static leftmost-label length boundary (>=32 chars) against shorter 24-char encoded DNS chunks."
+    telemetry:
+      expected_channel: "Microsoft-Windows-Sysmon/Operational"
+      expected_event_id: "22"
+      archive_match: "v07-chunk.invalid"
+    simulate: "scenarios/S07-dns-query-telemetry/variants/v07_shorter_hex_subdomain.ps1"
+    cleanup: "scenarios/S07-dns-query-telemetry/cleanup.ps1"
+
+  - variant_id: "V08"
+    scenario_id: "S08"
+    case_label: "variant-sudo-tee-dropin"
+    name: "Sudoers Drop-In Written via sudo tee Instead of install"
+    platform: "linux"
+    target_agent: "detlab-linux-endpoint"
+    expected_rule_id: "100108"
+    expected_mitre_ids:
+      - "T1548"
+    category: "tool_substitution"
+    hypothesis: "Tests whether kernel auditd path-based signature generalizes when switching from install to tee."
+    telemetry:
+      expected_decoder: "auditd"
+      archive_match: "99-detlab-v08-variant"
+    simulate: "scenarios/S08-linux-config-integrity/variants/v08_tee_sudoers_dropin.sh"
+    cleanup: "scenarios/S08-linux-config-integrity/variants/v08_cleanup.sh"
+
+  - variant_id: "V10"
+    scenario_id: "S10"
+    case_label: "variant-new-service-cmdlet"
+    name: "Service Registered via New-Service Pointing to C:\\Windows\\Temp"
+    platform: "windows"
+    target_agent: "detlab-win11"
+    expected_rule_id: "100110"
+    expected_mitre_ids:
+      - "T1543"
+    category: "tool_substitution"
+    hypothesis: "Tests whether EID 4697 behaviour detection generalizes when switching from sc.exe to PowerShell New-Service and C:\\Windows\\Temp."
+    telemetry:
+      expected_channel: "Security"
+      expected_event_id: "4697"
+      archive_match: "detlab_v10_variant"
+    simulate: "scenarios/S10-service-registration-audit/variants/v10_new_service_cmdlet.ps1"
+    cleanup: "scenarios/S10-service-registration-audit/variants/v10_cleanup.ps1"

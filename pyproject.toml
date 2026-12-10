@@ -1,0 +1,41 @@
+[build-system]
+requires = ["setuptools>=69.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "detlab"
+version = "0.5.0"
+description = "Detection engineering automation, offline Sigma evaluation, MITRE ATT&CK mapping, and validation metrics for the MITRE ATT&CK-Based Detection Engineering Lab."
+readme = "README.md"
+license = { file = "LICENSE" }
+requires-python = ">=3.11"
+authors = [
+    { name = "Cristian" }
+]
+dependencies = [
+    "PyYAML>=6.0.2,<7",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.3,<9",
+    "sigma-cli>=4.1.2,<5",
+    "pycdlib>=1.14.0,<2",
+    "matplotlib>=3.9,<4",
+]
+eval = [
+    "matplotlib>=3.9,<4",
+]
+
+[project.scripts]
+detlab = "detlab.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-v --tb=short"
+markers = [
+    "live: tests requiring running detlab-wazuh / detlab-win11 virtual machines",
+]

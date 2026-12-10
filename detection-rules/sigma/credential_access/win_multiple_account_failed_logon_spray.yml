@@ -1,0 +1,49 @@
+title: Windows Network Logon Failure
+name: win_network_logon_failure_base
+id: 7a1d5e10-9c41-4a8e-9b11-090909090001
+status: experimental
+description: Base rule matching Windows Security Event 4625 for failed network logons (LogonType 3).
+references:
+    - https://attack.mitre.org/techniques/T1110/
+    - https://learn.microsoft.com/en-us/previous-versions/windows/it-pro/windows-10/security/threat-protection/auditing/event-4625
+author: Cristian
+date: 2026-12-08
+tags:
+    - attack.credential-access
+    - attack.t1110
+logsource:
+    product: windows
+    service: security
+detection:
+    selection:
+        EventID: 4625
+        LogonType: 3
+    condition: selection
+falsepositives:
+    - Stale mapped network share credential after password rotation
+level: low
+---
+title: Multi-Account Windows Network Password Spraying From Single Source
+id: 7a1d5e10-9c41-4a8e-9b11-090909090109
+status: experimental
+description: Detects failed Windows network logons (Event 4625, LogonType 3) targeting four or more distinct user accounts from the same source address within two minutes.
+references:
+    - https://attack.mitre.org/techniques/T1110/
+author: Cristian
+date: 2026-12-08
+tags:
+    - attack.credential-access
+    - attack.t1110
+correlation:
+    type: value_count
+    rules:
+        - win_network_logon_failure_base
+    group-by:
+        - IpAddress
+    timespan: 2m
+    condition:
+        field: TargetUserName
+        gte: 4
+falsepositives:
+    - Misconfigured asset-inventory scanner authenticating with retired multi-account credentials
+level: high

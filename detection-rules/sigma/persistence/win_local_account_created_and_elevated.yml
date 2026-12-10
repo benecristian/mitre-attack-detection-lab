@@ -1,0 +1,75 @@
+title: Windows Local User Account Created
+name: win_local_user_created_base
+id: 7a1d5e10-9c41-4a8e-9b11-030303030001
+status: experimental
+description: Base rule matching Windows Security Event 4720 when a local user account is created.
+references:
+    - https://attack.mitre.org/techniques/T1136/
+    - https://learn.microsoft.com/en-us/previous-versions/windows/it-pro/windows-10/security/threat-protection/auditing/event-4720
+author: Cristian
+date: 2026-12-08
+tags:
+    - attack.persistence
+    - attack.t1136
+logsource:
+    product: windows
+    service: security
+detection:
+    selection:
+        EventID: 4720
+    condition: selection
+falsepositives:
+    - Authorized IT account provisioning
+level: medium
+---
+title: Member Added To Local Administrators Group
+name: win_local_administrators_member_added_base
+id: 7a1d5e10-9c41-4a8e-9b11-030303030002
+status: experimental
+description: Signature rule matching Windows Security Event 4732 targeting the built-in local Administrators group SID (S-1-5-32-544).
+references:
+    - https://attack.mitre.org/techniques/T1098/
+    - https://learn.microsoft.com/en-us/previous-versions/windows/it-pro/windows-10/security/threat-protection/auditing/event-4732
+author: Cristian
+date: 2026-12-08
+tags:
+    - attack.persistence
+    - attack.privilege-escalation
+    - attack.t1098
+logsource:
+    product: windows
+    service: security
+detection:
+    selection:
+        EventID: 4732
+        TargetSid: 'S-1-5-32-544'
+    condition: selection
+falsepositives:
+    - Approved administrative role assignment
+level: high
+---
+title: Local Account Created And Elevated To Administrators
+id: 7a1d5e10-9c41-4a8e-9b11-030303030103
+status: experimental
+description: Correlates creation of a new local user account followed within five minutes by addition of a member to the local Administrators group by the same actor.
+references:
+    - https://attack.mitre.org/techniques/T1136/
+    - https://attack.mitre.org/techniques/T1098/
+author: Cristian
+date: 2026-12-08
+tags:
+    - attack.persistence
+    - attack.privilege-escalation
+    - attack.t1136
+    - attack.t1098
+correlation:
+    type: temporal_ordered
+    rules:
+        - win_local_user_created_base
+        - win_local_administrators_member_added_base
+    group-by:
+        - SubjectUserName
+    timespan: 5m
+falsepositives:
+    - Initial workstation imaging or emergency local break-glass account creation
+level: critical

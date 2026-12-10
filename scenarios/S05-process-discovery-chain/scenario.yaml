@@ -1,0 +1,23 @@
+id: S05
+slug: S05-process-discovery-chain
+name: Rapid Local System Discovery Process Chain
+platform: windows
+target_agent: detlab-win11
+mitre:
+  tactics:
+    - Discovery
+  techniques:
+    - T1082
+detection_paradigm: correlation
+telemetry:
+  source: sysmon_process
+  expected_channel: "Microsoft-Windows-Sysmon/Operational"
+  expected_event_id: "1"
+  archive_match: "whoami.exe"
+entrypoints:
+  simulate: simulate.ps1
+  benign: benign.ps1
+  cleanup: cleanup.ps1
+safety:
+  harmless_probe: true
+  network_restricted: "192.168.56.0/24"

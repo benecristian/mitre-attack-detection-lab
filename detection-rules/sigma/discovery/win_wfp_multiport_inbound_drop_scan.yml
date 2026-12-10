@@ -1,0 +1,51 @@
+title: Windows Filtering Platform Inbound Packet Drop
+name: win_wfp_inbound_packet_drop_base
+id: 7a1d5e10-9c41-4a8e-9b11-060606060001
+status: experimental
+description: Base rule matching Windows Security Event 5152 or 5157 for dropped or blocked inbound network packets.
+references:
+    - https://attack.mitre.org/techniques/T1046/
+    - https://learn.microsoft.com/en-us/previous-versions/windows/it-pro/windows-10/security/threat-protection/auditing/event-5152
+author: Cristian
+date: 2026-12-08
+tags:
+    - attack.discovery
+    - attack.t1046
+logsource:
+    product: windows
+    service: security
+detection:
+    selection:
+        EventID:
+            - 5152
+            - 5157
+        Direction: '%%14592'
+    condition: selection
+falsepositives:
+    - Routine unsolicited broadcast or single stale client connection retry
+level: informational
+---
+title: Multi-Port Inbound Network Service Scan Blocked By Windows Firewall
+id: 7a1d5e10-9c41-4a8e-9b11-060606060106
+status: experimental
+description: Detects a single source IP triggering inbound Windows Filtering Platform drops across six or more distinct destination ports within one minute, indicating network service discovery.
+references:
+    - https://attack.mitre.org/techniques/T1046/
+author: Cristian
+date: 2026-12-08
+tags:
+    - attack.discovery
+    - attack.t1046
+correlation:
+    type: value_count
+    rules:
+        - win_wfp_inbound_packet_drop_base
+    group-by:
+        - SourceAddress
+    timespan: 1m
+    condition:
+        field: DestPort
+        gte: 6
+falsepositives:
+    - Authorized internal vulnerability scanners
+level: medium
